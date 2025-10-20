@@ -10,14 +10,6 @@
         .slide { display: none; }
         .slide.active { display: flex; }
 
-        /* Slide transitions */
-        .slide-container {
-            transition: opacity 200ms ease-in-out;
-        }
-        .slide-container.transitioning {
-            opacity: 0;
-        }
-
         /* Progress bar */
         .progress-bar {
             position: fixed;
@@ -115,6 +107,125 @@
               )
             },
 
+            // The Shrinking Lifespan of Companies
+            {
+              type: 'visual',
+              timing: 'medium',
+              substeps: 2,
+              render: () => (
+                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
+                  <h2 className="text-4xl font-bold mb-16 text-center" style={{ color: colors.darkPurple }}>
+                    Average lifespan of S&P 500 companies
+                  </h2>
+
+                  <div className="flex flex-col items-center justify-center">
+                    <div className="flex items-center justify-center gap-16 mb-8">
+                      <div
+                        className="text-center transition-opacity duration-300"
+                        style={{
+                          opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
+                        <div className="text-6xl font-bold mb-2" style={{ color: colors.lightPurple }}>35</div>
+                        <div className="text-2xl font-semibold mb-1" style={{ color: colors.darkPurple }}>years</div>
+                        <div className="text-lg text-gray-600">1980</div>
+                      </div>
+                      <div
+                        className="text-5xl text-gray-400 transition-opacity duration-300"
+                        style={{
+                          opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
+                        →
+                      </div>
+                      <div
+                        className="text-center transition-opacity duration-300"
+                        style={{
+                          opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                        }}
+                      >
+                        <div className="text-6xl font-bold mb-2" style={{ color: colors.peach }}>15-18</div>
+                        <div className="text-2xl font-semibold mb-1" style={{ color: colors.darkPurple }}>years</div>
+                        <div className="text-lg text-gray-600">2025</div>
+                      </div>
+                    </div>
+                    <p className="text-center text-sm text-gray-500 mt-4">
+                      Source: McKinsey Global Institute & BCG Henderson Institute
+                    </p>
+                  </div>
+                </div>
+              )
+            },
+
+            // The Half-Life of Advantage
+            {
+              type: 'visual',
+              timing: 'medium',
+              substeps: 2,
+              render: () => (
+                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
+                  <h2 className="text-4xl font-bold mb-16 text-center" style={{ color: colors.darkPurple }}>
+                    How long competitive advantage lasts
+                  </h2>
+
+                  <div className="flex flex-col items-center justify-center">
+                    <div className="flex items-center justify-center gap-16 mb-8">
+                      <div
+                        className="text-center transition-opacity duration-300"
+                        style={{
+                          opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
+                        <div className="text-6xl font-bold mb-2" style={{ color: colors.lightPurple }}>~10</div>
+                        <div className="text-2xl font-semibold mb-1" style={{ color: colors.darkPurple }}>years</div>
+                        <div className="text-lg text-gray-600">2010</div>
+                      </div>
+                      <div
+                        className="text-5xl text-gray-400 transition-opacity duration-300"
+                        style={{
+                          opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
+                        →
+                      </div>
+                      <div
+                        className="text-center transition-opacity duration-300"
+                        style={{
+                          opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                        }}
+                      >
+                        <div className="text-6xl font-bold mb-2" style={{ color: colors.peach }}>3-5</div>
+                        <div className="text-2xl font-semibold mb-1" style={{ color: colors.darkPurple }}>years</div>
+                        <div className="text-lg text-gray-600">2023</div>
+                      </div>
+                    </div>
+                    <p className="text-center text-sm text-gray-500 mt-4">
+                      Source: BCG Henderson Institute
+                    </p>
+                  </div>
+                </div>
+              )
+            },
+
+            // Title Reminder Slide
+            {
+              type: 'statement',
+              timing: 'fast',
+              render: () => (
+                <div className="h-screen w-full flex items-center justify-center px-24 py-16 bg-white">
+                  <h2 className="text-5xl font-bold text-center max-w-4xl" style={{ color: colors.darkPurple }}>
+                    Best Practices for AI-Powered Product Development
+                  </h2>
+                </div>
+              )
+            },
+
             // NEW: Introduction/Agenda Slide
             {
               type: 'visual',
@@ -145,11 +256,11 @@
                     </div>
 
                     <div
-                      className="flex items-center gap-5 p-5 rounded-lg transition-opacity duration-300"
+                      className="flex items-center gap-5 p-5 rounded-lg transition-all duration-300"
                       style={{
                         backgroundColor: colors.cream,
                         opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden',
                       }}
                     >
                       <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
@@ -162,11 +273,11 @@
                     </div>
 
                     <div
-                      className="flex items-center gap-5 p-5 rounded-lg transition-opacity duration-300"
+                      className="flex items-center gap-5 p-5 rounded-lg transition-all duration-300"
                       style={{
                         backgroundColor: colors.cream,
                         opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden',
                       }}
                     >
                       <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
@@ -179,11 +290,11 @@
                     </div>
 
                     <div
-                      className="flex items-center gap-5 p-5 rounded-lg transition-opacity duration-300"
+                      className="flex items-center gap-5 p-5 rounded-lg transition-all duration-300"
                       style={{
                         backgroundColor: colors.cream,
                         opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                        visibility: currentSubstep >= 4 ? 'visible' : 'hidden',
                       }}
                     >
                       <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
@@ -196,11 +307,11 @@
                     </div>
 
                     <div
-                      className="flex items-center gap-5 p-5 rounded-lg transition-opacity duration-300"
+                      className="flex items-center gap-5 p-5 rounded-lg transition-all duration-300"
                       style={{
                         backgroundColor: colors.cream,
                         opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 5 ? 'visible' : 'hidden'
+                        visibility: currentSubstep >= 5 ? 'visible' : 'hidden',
                       }}
                     >
                       <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
@@ -247,11 +358,11 @@
                       </div>
 
                       <div
-                        className="p-10 rounded-lg transition-opacity duration-300"
+                        className="p-10 rounded-lg transition-all duration-300"
                         style={{
                           backgroundColor: colors.cream,
                           opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
-                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden',
                         }}
                       >
                         <div className="flex items-center gap-6">
@@ -264,11 +375,11 @@
                       </div>
 
                       <div
-                        className="p-10 rounded-lg transition-opacity duration-300"
+                        className="p-10 rounded-lg transition-all duration-300"
                         style={{
                           backgroundColor: colors.cream,
                           opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
-                          visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                          visibility: currentSubstep >= 3 ? 'visible' : 'hidden',
                         }}
                       >
                         <div className="flex items-center gap-6">
@@ -280,87 +391,6 @@
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-                </div>
-              )
-            },
-
-            // NEW: Recent Project Case Study
-            {
-              type: 'visual',
-              timing: 'medium',
-              substeps: 4, // Progressive reveal: 3 metrics + 1 comparison
-              render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-20 py-12 bg-white overflow-hidden">
-                  <h2 className="text-4xl font-bold mb-12 text-center" style={{ color: colors.darkPurple }}>
-                    Recent Project
-                  </h2>
-
-                  <div className="max-w-4xl mx-auto flex flex-col gap-6" style={{ minHeight: '450px' }}>
-                    <div
-                      className="flex items-center gap-6 p-6 rounded-lg transition-opacity duration-300"
-                      style={{
-                        backgroundColor: colors.cream,
-                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-2xl font-bold">⏱️</span>
-                      </div>
-                      <div>
-                        <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>5 weeks</p>
-                        <p className="text-lg text-gray-700">Timeline</p>
-                      </div>
-                    </div>
-
-                    <div
-                      className="flex items-center gap-6 p-6 rounded-lg transition-opacity duration-300"
-                      style={{
-                        backgroundColor: colors.cream,
-                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-2xl font-bold">👤</span>
-                      </div>
-                      <div>
-                        <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>1 full-time employee</p>
-                        <p className="text-lg text-gray-700">Team size</p>
-                      </div>
-                    </div>
-
-                    <div
-                      className="flex items-center gap-6 p-6 rounded-lg transition-opacity duration-300"
-                      style={{
-                        backgroundColor: colors.cream,
-                        opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-2xl font-bold">💰</span>
-                      </div>
-                      <div>
-                        <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>$2M in yearly savings</p>
-                        <p className="text-lg text-gray-700">Validated value</p>
-                      </div>
-                    </div>
-
-                    <div
-                      className="p-6 rounded-lg border-4 transition-opacity duration-300"
-                      style={{
-                        borderColor: colors.peach,
-                        backgroundColor: '#FEF7F3',
-                        opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <p className="text-2xl text-center font-semibold" style={{ color: colors.darkPurple }}>
-                        Traditional approach: 3 people, 5 months
-                      </p>
                     </div>
                   </div>
                 </div>
@@ -387,13 +417,20 @@
             {
               type: 'statement',
               timing: 'medium',
+              substeps: 3,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <h2 className="text-5xl font-bold mb-12" style={{ color: colors.darkPurple }}>
                     Building is now cheaper than analyzing
                   </h2>
                   <div className="space-y-8">
-                    <div className="flex items-center gap-6">
+                    <div
+                      className="flex items-center gap-6 transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="w-24 h-24 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.cream }}>
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke={colors.darkPurple} strokeWidth="2">
                           <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
@@ -412,7 +449,13 @@
 
                     <div className="w-full h-1" style={{ backgroundColor: colors.peach }}></div>
 
-                    <div className="flex items-center gap-6">
+                    <div
+                      className="flex items-center gap-6 transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="w-24 h-24 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
                           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
@@ -428,7 +471,14 @@
                       </div>
                     </div>
                   </div>
-                  <div className="mt-12 p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                  <div
+                    className="mt-12 p-6 rounded-lg transition-opacity duration-300"
+                    style={{
+                      backgroundColor: colors.cream,
+                      opacity: currentSubstep >= 3 ? 1 : 0,
+                      visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                    }}
+                  >
                     <p className="text-2xl font-semibold text-center" style={{ color: colors.darkPurple }}>
                       This inverts 20 years of lean startup methodology
                     </p>
@@ -439,13 +489,20 @@
 
             {
               type: 'visual',
+              substeps: 3,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
                     Two Approaches to Product Development
                   </h2>
 
-                  <div className="mb-12">
+                  <div
+                    className="mb-12 transition-opacity duration-300"
+                    style={{
+                      opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                      visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                    }}
+                  >
                     <div className="flex items-center justify-between mb-4">
                       <span className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>
                         Traditional Approach
@@ -472,7 +529,13 @@
                     </div>
                   </div>
 
-                  <div className="mb-8">
+                  <div
+                    className="mb-8 transition-opacity duration-300"
+                    style={{
+                      opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                      visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                    }}
+                  >
                     <div className="flex items-center justify-between mb-4">
                       <span className="text-2xl font-semibold" style={{ color: colors.lightPurple }}>
                         AI-Powered Approach
@@ -491,7 +554,13 @@
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-center gap-4 mt-8">
+                  <div
+                    className="flex items-center justify-center gap-4 mt-8 transition-opacity duration-300"
+                    style={{
+                      opacity: currentSubstep >= 3 ? 1 : 0,
+                      visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                    }}
+                  >
                     <div className="text-6xl font-bold" style={{ color: colors.lightPurple }}>3-5x</div>
                     <div className="text-2xl" style={{ color: colors.darkPurple }}>faster time to market</div>
                   </div>
@@ -552,12 +621,12 @@
                       </div>
 
                       <div
-                        className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                        className="p-6 rounded-lg border-2 transition-all duration-300"
                         style={{
                           backgroundColor: '#FEE2E2',
                           borderColor: '#EF4444',
                           opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
-                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden',
                         }}
                       >
                         <h3 className="text-xl font-bold mb-3 text-red-800">
@@ -569,12 +638,12 @@
                       </div>
 
                       <div
-                        className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                        className="p-6 rounded-lg border-2 transition-all duration-300"
                         style={{
                           backgroundColor: '#F3E8FF',
                           borderColor: colors.lightPurple,
                           opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
-                          visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                          visibility: currentSubstep >= 3 ? 'visible' : 'hidden',
                         }}
                       >
                         <h3 className="text-xl font-bold mb-3" style={{ color: colors.darkPurple }}>
@@ -649,10 +718,10 @@
                     </div>
 
                     <div
-                      className="flex items-start gap-6 transition-opacity duration-300"
+                      className="flex items-start gap-6 transition-all duration-300"
                       style={{
                         opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden',
                       }}
                     >
                       <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.peach }}>
@@ -665,10 +734,10 @@
                     </div>
 
                     <div
-                      className="flex items-start gap-6 transition-opacity duration-300"
+                      className="flex items-start gap-6 transition-all duration-300"
                       style={{
                         opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden',
                       }}
                     >
                       <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.peach }}>
@@ -681,11 +750,11 @@
                     </div>
                   </div>
                   <div
-                    className="mt-12 p-8 rounded-lg text-center transition-opacity duration-300"
+                    className="mt-12 p-8 rounded-lg text-center transition-all duration-300"
                     style={{
                       backgroundColor: colors.cream,
                       opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
-                      visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                      visibility: currentSubstep >= 4 ? 'visible' : 'hidden',
                     }}
                   >
                     <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>
@@ -727,23 +796,48 @@
 
             {
               type: 'visual',
+              substeps: 3,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <div className="text-sm font-semibold mb-4 opacity-50" style={{ color: colors.darkPurple }}>WEEK 1</div>
                   <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>Tuesday: Analyze & Plan</h2>
 
                   <div className="space-y-6">
-                    <div className="p-6 rounded-lg border-l-4" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-6 rounded-lg border-l-4 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <h3 className="text-2xl font-bold mb-2" style={{ color: colors.darkPurple }}>Time per task/process</h3>
                       <p className="text-lg text-gray-600">Quantify the bottlenecks</p>
                     </div>
 
-                    <div className="p-6 rounded-lg border-l-4" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-6 rounded-lg border-l-4 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <h3 className="text-2xl font-bold mb-2" style={{ color: colors.darkPurple }}>Identify automation opportunities</h3>
                       <p className="text-lg text-gray-600">What can AI handle today?</p>
                     </div>
 
-                    <div className="p-6 rounded-lg border-l-4" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-6 rounded-lg border-l-4 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <h3 className="text-2xl font-bold mb-2" style={{ color: colors.darkPurple }}>Set up development plan</h3>
                       <p className="text-lg text-gray-600">Scope the MVP</p>
                     </div>
@@ -784,7 +878,7 @@
 
                   <div className="text-center space-y-6">
                     <p className="text-3xl font-bold" style={{ color: colors.darkPurple }}>
-                      Working prototype for part one in 3 days
+                      Working prototype in 3 days
                     </p>
                     <p className="text-2xl text-gray-600">
                       Client sees real functionality, not slides
@@ -802,53 +896,68 @@
 
             {
               type: 'visual',
-              render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <div className="text-sm font-semibold mb-4 opacity-50" style={{ color: colors.darkPurple }}>WEEKS 2-5</div>
-                  <h2 className="text-4xl font-bold mb-12" style={{ color: colors.darkPurple }}>Build → Test → Learn → Repeat</h2>
-
-                  <div className="flex items-center justify-center mb-8">
-                    <img src="lean_startup_process.png" alt="Lean Startup Process" className="max-h-96 object-contain" />
-                  </div>
-
-                  <p className="text-2xl text-center" style={{ color: colors.darkPurple }}>
-                    Continuous iteration based on real feedback
-                  </p>
-                </div>
-              )
-            },
-
-            {
-              type: 'visual',
+              substeps: 4,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <div className="flex items-baseline justify-between mb-12">
                     <h2 className="text-5xl font-bold" style={{ color: colors.darkPurple }}>What we built: Backend</h2>
                     <div className="text-sm font-bold px-6 py-2 rounded-full" style={{ backgroundColor: colors.lightPurple, color: 'white' }}>
-                      4.5 WEEKS
+                      4 WEEKS
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-6">
-                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-8 rounded-2xl border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">📧</div>
                       <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Email Data Detection</h3>
                       <p className="text-lg text-gray-700">Automatically extracts structured data from customer emails</p>
                     </div>
 
-                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-8 rounded-2xl border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">📊</div>
                       <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>CSV Generation</h3>
                       <p className="text-lg text-gray-700">Creates machine-readable files for legacy systems</p>
                     </div>
 
-                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-8 rounded-2xl border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">🔄</div>
                       <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Auto-Upload</h3>
                       <p className="text-lg text-gray-700">Seamless integration with existing infrastructure</p>
                     </div>
 
-                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-8 rounded-2xl border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">🔍</div>
                       <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Smart Validation</h3>
                       <p className="text-lg text-gray-700">Identifies missing information & automates follow-ups</p>
@@ -860,6 +969,7 @@
 
             {
               type: 'visual',
+              substeps: 4,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <div className="flex items-baseline justify-between mb-12">
@@ -869,23 +979,54 @@
                     </div>
                   </div>
                   <div className="grid grid-cols-3 gap-6 mb-8">
-                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-8 rounded-2xl border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">🚀</div>
                       <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Fast Delivery</h3>
                       <p className="text-lg text-gray-700">Out of scope, but easy with AI</p>
                     </div>
-                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-8 rounded-2xl border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">👥</div>
                       <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Team Access</h3>
                       <p className="text-lg text-gray-700">Non-technical team monitoring</p>
                     </div>
-                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-8 rounded-2xl border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">✨</div>
                       <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Polish</h3>
                       <p className="text-lg text-gray-700">Substantially improved impression</p>
                     </div>
                   </div>
-                  <div className="p-8 rounded-2xl text-center" style={{ backgroundColor: colors.lightPurple }}>
+                  <div
+                    className="p-8 rounded-2xl text-center transition-opacity duration-300"
+                    style={{
+                      backgroundColor: colors.lightPurple,
+                      opacity: currentSubstep >= 4 ? 1 : 0,
+                      visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                    }}
+                  >
                     <p className="text-3xl font-bold text-white">
                       AI made the "nice-to-have" trivial
                     </p>
@@ -913,6 +1054,7 @@
 
             {
               type: 'visual',
+              substeps: 4,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <h2 className="text-5xl font-bold mb-16" style={{ color: colors.darkPurple }}>
@@ -920,21 +1062,52 @@
                   </h2>
 
                   <div className="grid grid-cols-3 gap-6 mb-12">
-                    <div className="p-8 rounded-2xl border-2" style={{ backgroundColor: colors.cream, borderColor: colors.peach }}>
+                    <div
+                      className="p-8 rounded-2xl border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.peach,
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">🧪</div>
                       <h3 className="text-2xl font-bold" style={{ color: colors.darkPurple }}>This is a POC</h3>
                     </div>
-                    <div className="p-8 rounded-2xl border-2" style={{ backgroundColor: colors.cream, borderColor: colors.peach }}>
+                    <div
+                      className="p-8 rounded-2xl border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.peach,
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">⚙️</div>
                       <h3 className="text-2xl font-bold" style={{ color: colors.darkPurple }}>It's not perfect</h3>
                     </div>
-                    <div className="p-8 rounded-2xl border-2" style={{ backgroundColor: colors.cream, borderColor: colors.peach }}>
+                    <div
+                      className="p-8 rounded-2xl border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        borderColor: colors.peach,
+                        opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">📊</div>
                       <h3 className="text-2xl font-bold" style={{ color: colors.darkPurple }}>It's not scaled</h3>
                     </div>
                   </div>
 
-                  <div className="p-10 rounded-2xl text-center" style={{ backgroundColor: colors.darkPurple }}>
+                  <div
+                    className="p-10 rounded-2xl text-center transition-opacity duration-300"
+                    style={{
+                      backgroundColor: colors.darkPurple,
+                      opacity: currentSubstep >= 4 ? 1 : 0,
+                      visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                    }}
+                  >
                     <p className="text-4xl font-bold text-white mb-4">
                       But it works
                     </p>
@@ -978,13 +1151,13 @@
                     </div>
 
                     <div
-                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-opacity duration-300"
+                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-all duration-300"
                       style={{
                         backgroundColor: 'white',
                         borderColor: '#10B981',
                         opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
                         visibility: currentSubstep >= 2 ? 'visible' : 'hidden',
-                        padding: '24px 16px'
+                        padding: '24px 16px',
                       }}
                     >
                       <div className="text-xs font-bold px-3 py-1 rounded-full" style={{ backgroundColor: '#10B981', color: 'white' }}>CONSTRUCTION</div>
@@ -999,13 +1172,13 @@
                     </div>
 
                     <div
-                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-opacity duration-300"
+                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-all duration-300"
                       style={{
                         backgroundColor: 'white',
                         borderColor: '#3B82F6',
                         opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
                         visibility: currentSubstep >= 3 ? 'visible' : 'hidden',
-                        padding: '24px 16px'
+                        padding: '24px 16px',
                       }}
                     >
                       <div className="text-xs font-bold px-3 py-1 rounded-full" style={{ backgroundColor: '#3B82F6', color: 'white' }}>STANDARDIZATION</div>
@@ -1020,13 +1193,13 @@
                     </div>
 
                     <div
-                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-opacity duration-300"
+                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-all duration-300"
                       style={{
                         backgroundColor: 'white',
                         borderColor: '#10B981',
                         opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
                         visibility: currentSubstep >= 4 ? 'visible' : 'hidden',
-                        padding: '24px 16px'
+                        padding: '24px 16px',
                       }}
                     >
                       <div className="text-xs font-bold px-3 py-1 rounded-full" style={{ backgroundColor: '#10B981', color: 'white' }}>SHIPPING</div>
@@ -1041,13 +1214,13 @@
                     </div>
 
                     <div
-                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-opacity duration-300"
+                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-all duration-300"
                       style={{
                         backgroundColor: 'white',
                         borderColor: '#F59E0B',
                         opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0,
                         visibility: currentSubstep >= 5 ? 'visible' : 'hidden',
-                        padding: '24px 16px'
+                        padding: '24px 16px',
                       }}
                     >
                       <div className="text-xs font-bold px-3 py-1 rounded-full" style={{ backgroundColor: '#F59E0B', color: 'white' }}>EVENT</div>
@@ -1085,69 +1258,6 @@
               )
             },
 
-            {
-              type: 'visual',
-              timing: 'medium',
-              substeps: 3,
-              render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
-                    Risk management through small bets
-                  </h2>
-
-                  <div className="grid grid-cols-2 gap-16" style={{ minHeight: '300px' }}>
-                    <div
-                      className="p-8 rounded-lg transition-opacity duration-300"
-                      style={{
-                        backgroundColor: colors.cream,
-                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <h3 className="text-2xl font-bold mb-8" style={{ color: colors.darkPurple }}>Traditional: All eggs in one basket</h3>
-                      <div className="space-y-4 text-lg">
-                        <p>• 1 large project, dedicated team</p>
-                        <p>• 6 months investment</p>
-                        <p>• Better architecture & security</p>
-                        <p className="text-red-600 font-semibold mt-6">⚠️ High risk: If market doesn't exist, all effort lost</p>
-                      </div>
-                    </div>
-
-                    <div
-                      className="p-8 rounded-lg border-2 transition-opacity duration-300"
-                      style={{
-                        backgroundColor: '#F3E8FF',
-                        borderColor: colors.lightPurple,
-                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <h3 className="text-2xl font-bold mb-8" style={{ color: colors.darkPurple }}>Small bets: Distribute risk</h3>
-                      <div className="space-y-4 text-lg text-gray-800">
-                        <p>• 5 rapid experiments</p>
-                        <p>• 5 weeks each to validate</p>
-                        <p>• Learn what works quickly</p>
-                        <p className="font-bold mt-6" style={{ color: colors.darkPurple }}>✓ Low risk: Fast feedback, pivot or proceed</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    className="mt-16 p-6 rounded-lg text-center transition-opacity duration-300"
-                    style={{
-                      backgroundColor: colors.darkPurple,
-                      opacity: currentSubstep >= 3 ? 1 : 0,
-                      visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
-                    }}
-                  >
-                    <p className="text-2xl font-bold text-white">
-                      Large projects win if the market exists. Small bets find out if it does first.
-                    </p>
-                  </div>
-                </div>
-              )
-            },
-
             // ===== ACT 3: THE NEW LANDSCAPE =====
 
             // NEW: Transition slide
@@ -1159,9 +1269,6 @@
                   <h2 className="text-6xl font-bold text-center mb-16" style={{ color: colors.darkPurple }}>
                     So how did we go from<br />6 months to 5 weeks?
                   </h2>
-                  <div className="text-4xl font-semibold text-center" style={{ color: colors.lightPurple }}>
-                    Three things changed...
-                  </div>
                 </div>
               )
             },
@@ -1198,57 +1305,119 @@
 
             {
               type: 'visual',
-              substeps: 3,
+              substeps: 9,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <div className="grid grid-cols-2 gap-12" style={{ minHeight: '500px' }}>
-                    <div
-                      className="transition-opacity duration-300"
-                      style={{
-                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <h2 className="text-3xl font-bold mb-8" style={{ color: colors.darkPurple }}>
+                    <div>
+                      <h2
+                        className="text-3xl font-bold mb-8 transition-opacity duration-300"
+                        style={{
+                          color: colors.darkPurple,
+                          opacity: currentSubstep >= 1 ? 1 : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
                         AI handles the routine
                       </h2>
                       <div className="space-y-5">
-                        <div className="p-5 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                        <div
+                          className="p-5 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                          }}
+                        >
                           <p className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>Boilerplate code</p>
                         </div>
-                        <div className="p-5 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                        <div
+                          className="p-5 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                          }}
+                        >
                           <p className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>Standard patterns</p>
                         </div>
-                        <div className="p-5 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                        <div
+                          className="p-5 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                          }}
+                        >
                           <p className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>Repetitive tasks</p>
                         </div>
-                        <div className="p-5 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                        <div
+                          className="p-5 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                          }}
+                        >
                           <p className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>Documentation reading</p>
                         </div>
                       </div>
                     </div>
 
-                    <div
-                      className="transition-opacity duration-300"
-                      style={{
-                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <h2 className="text-3xl font-bold mb-8" style={{ color: colors.darkPurple }}>
+                    <div>
+                      <h2
+                        className="text-3xl font-bold mb-8 transition-opacity duration-300"
+                        style={{
+                          color: colors.darkPurple,
+                          opacity: currentSubstep >= 5 ? 1 : 0,
+                          visibility: currentSubstep >= 5 ? 'visible' : 'hidden'
+                        }}
+                      >
                         Developers provide strategy
                       </h2>
                       <div className="space-y-5">
-                        <div className="p-5 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                        <div
+                          className="p-5 rounded-lg border-l-8 transition-opacity duration-300"
+                          style={{
+                            backgroundColor: '#F3E8FF',
+                            borderColor: colors.lightPurple,
+                            opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 5 ? 'visible' : 'hidden'
+                          }}
+                        >
                           <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>Strategic direction</p>
                         </div>
-                        <div className="p-5 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                        <div
+                          className="p-5 rounded-lg border-l-8 transition-opacity duration-300"
+                          style={{
+                            backgroundColor: '#F3E8FF',
+                            borderColor: colors.lightPurple,
+                            opacity: currentSubstep >= 6 ? (currentSubstep === 6 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 6 ? 'visible' : 'hidden'
+                          }}
+                        >
                           <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>Architecture decisions</p>
                         </div>
-                        <div className="p-5 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                        <div
+                          className="p-5 rounded-lg border-l-8 transition-opacity duration-300"
+                          style={{
+                            backgroundColor: '#F3E8FF',
+                            borderColor: colors.lightPurple,
+                            opacity: currentSubstep >= 7 ? (currentSubstep === 7 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 7 ? 'visible' : 'hidden'
+                          }}
+                        >
                           <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>Code review</p>
                         </div>
-                        <div className="p-5 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                        <div
+                          className="p-5 rounded-lg border-l-8 transition-opacity duration-300"
+                          style={{
+                            backgroundColor: '#F3E8FF',
+                            borderColor: colors.lightPurple,
+                            opacity: currentSubstep >= 8 ? (currentSubstep === 8 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 8 ? 'visible' : 'hidden'
+                          }}
+                        >
                           <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>Context & guidance</p>
                         </div>
                       </div>
@@ -1256,11 +1425,11 @@
                   </div>
 
                   <div
-                    className="mt-12 p-8 rounded-lg text-center transition-opacity duration-300"
+                    className="mt-12 p-8 rounded-lg text-center transition-all duration-300"
                     style={{
                       backgroundColor: colors.darkPurple,
-                      opacity: currentSubstep >= 3 ? 1 : 0,
-                      visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                      opacity: currentSubstep >= 9 ? 1 : 0,
+                      visibility: currentSubstep >= 9 ? 'visible' : 'hidden',
                     }}
                   >
                     <p className="text-2xl font-bold text-white">
@@ -1273,7 +1442,132 @@
 
             {
               type: 'visual',
+              substeps: 8,
+              render: () => (
+                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
+                  <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
+                    The AI development ecosystem
+                  </h2>
+
+                  <div className="grid grid-cols-2 gap-12" style={{ minHeight: '400px' }}>
+                    <div>
+                      <h3
+                        className="text-2xl font-bold mb-6 transition-opacity duration-300"
+                        style={{
+                          color: colors.lightPurple,
+                          opacity: currentSubstep >= 1 ? 1 : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
+                        Development
+                      </h3>
+                      <div className="space-y-4">
+                        <div
+                          className="p-4 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                          }}
+                        >
+                          <p className="text-xl font-semibold">Claude Code</p>
+                        </div>
+                        <div
+                          className="p-4 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                          }}
+                        >
+                          <p className="text-xl font-semibold">Cursor</p>
+                        </div>
+                        <div
+                          className="p-4 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                          }}
+                        >
+                          <p className="text-xl font-semibold">Lovable</p>
+                        </div>
+                        <div
+                          className="p-4 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                          }}
+                        >
+                          <p className="text-xl font-semibold">Data Button</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h3
+                        className="text-2xl font-bold mb-6 transition-opacity duration-300"
+                        style={{
+                          color: colors.lightPurple,
+                          opacity: currentSubstep >= 5 ? 1 : 0,
+                          visibility: currentSubstep >= 5 ? 'visible' : 'hidden'
+                        }}
+                      >
+                        Voice & Integration
+                      </h3>
+                      <div className="space-y-4">
+                        <div
+                          className="p-4 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 5 ? 'visible' : 'hidden'
+                          }}
+                        >
+                          <p className="text-xl font-semibold">SuperWhisper</p>
+                        </div>
+                        <div
+                          className="p-4 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 6 ? (currentSubstep === 6 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 6 ? 'visible' : 'hidden'
+                          }}
+                        >
+                          <p className="text-xl font-semibold">Figma MCP</p>
+                        </div>
+                        <div
+                          className="p-4 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 7 ? (currentSubstep === 7 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 7 ? 'visible' : 'hidden'
+                          }}
+                        >
+                          <p className="text-xl font-semibold">Trale</p>
+                        </div>
+                        <div
+                          className="p-4 rounded-lg transition-opacity duration-300"
+                          style={{
+                            backgroundColor: colors.cream,
+                            opacity: currentSubstep >= 8 ? (currentSubstep === 8 ? 1 : 0.6) : 0,
+                            visibility: currentSubstep >= 8 ? 'visible' : 'hidden'
+                          }}
+                        >
+                          <p className="text-xl font-semibold">Custom Agents</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            },
+
+            {
+              type: 'visual',
               timing: 'medium',
+              substeps: 4,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-20 py-16 bg-white">
                   <div className="max-w-6xl mx-auto">
@@ -1286,21 +1580,42 @@
                     </p>
 
                     <div className="grid grid-cols-3 gap-6 mb-12">
-                      <div className="flex flex-col items-center text-center p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="flex flex-col items-center text-center p-6 rounded-xl transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <div className="text-5xl mb-4">🤖</div>
                         <p className="text-xl font-bold" style={{ color: colors.darkPurple }}>
                           Minimizing manual code
                         </p>
                       </div>
 
-                      <div className="flex flex-col items-center text-center p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="flex flex-col items-center text-center p-6 rounded-xl transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <div className="text-5xl mb-4">🚀</div>
                         <p className="text-xl font-bold" style={{ color: colors.darkPurple }}>
                           Maximizing AI quality
                         </p>
                       </div>
 
-                      <div className="flex flex-col items-center text-center p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="flex flex-col items-center text-center p-6 rounded-xl transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <div className="text-5xl mb-4">🎯</div>
                         <p className="text-xl font-bold" style={{ color: colors.darkPurple }}>
                           Strategic tool orchestration
@@ -1308,72 +1623,17 @@
                       </div>
                     </div>
 
-                    <div className="p-6 rounded-xl text-center" style={{ backgroundColor: colors.darkPurple }}>
+                    <div
+                      className="p-6 rounded-xl text-center transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.darkPurple,
+                        opacity: currentSubstep >= 4 ? 1 : 0,
+                        visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <p className="text-xl font-bold text-white">
                         Systematically maximize every aspect of AI-assisted development
                       </p>
-                    </div>
-                  </div>
-                </div>
-              )
-            },
-
-            {
-              type: 'visual',
-              substeps: 2,
-              render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
-                    The AI development ecosystem
-                  </h2>
-
-                  <div className="grid grid-cols-2 gap-12" style={{ minHeight: '400px' }}>
-                    <div
-                      className="transition-opacity duration-300"
-                      style={{
-                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <h3 className="text-2xl font-bold mb-6" style={{ color: colors.lightPurple }}>Development</h3>
-                      <div className="space-y-4">
-                        <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                          <p className="text-xl font-semibold">Claude Code</p>
-                        </div>
-                        <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                          <p className="text-xl font-semibold">Cursor</p>
-                        </div>
-                        <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                          <p className="text-xl font-semibold">Lovable</p>
-                        </div>
-                        <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                          <p className="text-xl font-semibold">Data Button</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div
-                      className="transition-opacity duration-300"
-                      style={{
-                        opacity: currentSubstep >= 2 ? 1 : 0,
-                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <h3 className="text-2xl font-bold mb-6" style={{ color: colors.lightPurple }}>Voice & Integration</h3>
-                      <div className="space-y-4">
-                        <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                          <p className="text-xl font-semibold">SuperWhisper</p>
-                        </div>
-                        <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                          <p className="text-xl font-semibold">Figma MCP</p>
-                        </div>
-                        <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                          <p className="text-xl font-semibold">Trale</p>
-                        </div>
-                        <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                          <p className="text-xl font-semibold">Custom Agents</p>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -1384,7 +1644,7 @@
             {
               type: 'visual',
               timing: 'medium',
-              substeps: 3,
+              substeps: 7,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <h2 className="text-4xl font-bold mb-16 text-center" style={{ color: colors.darkPurple }}>
@@ -1393,14 +1653,14 @@
 
                   <div className="grid grid-cols-2 gap-12 max-w-6xl mx-auto">
                     {/* MCP Column */}
-                    <div
-                      className="space-y-6 transition-opacity duration-300"
-                      style={{
-                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <div className="text-center mb-8">
+                    <div className="space-y-6">
+                      <div
+                        className="text-center mb-8 transition-opacity duration-300"
+                        style={{
+                          opacity: currentSubstep >= 1 ? 1 : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: colors.lightPurple }}>
                           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
                             <rect x="3" y="3" width="18" height="18" rx="2"/>
@@ -1411,35 +1671,62 @@
                         <p className="text-lg" style={{ color: colors.lightPurple }}>Model Context Protocol</p>
                       </div>
 
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-6 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🔌 Extends AI capabilities</h4>
                         <p className="text-gray-700">Connects LLMs to external data sources and tools</p>
                       </div>
 
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-6 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🛠️ Tool provider</h4>
                         <p className="text-gray-700">Gives AI access to APIs, databases, file systems</p>
                       </div>
 
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-6 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>📦 Reusable</h4>
                         <p className="text-gray-700">One MCP server can serve multiple AI applications</p>
                       </div>
 
-                      <div className="text-center mt-6">
+                      <div
+                        className="text-center mt-6 transition-opacity duration-300"
+                        style={{
+                          opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <p className="text-sm font-semibold text-gray-600">Examples: Figma MCP, GitHub MCP, Postgres MCP</p>
                       </div>
                     </div>
 
                     {/* Agent Column */}
-                    <div
-                      className="space-y-6 transition-opacity duration-300"
-                      style={{
-                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
-                      }}
-                    >
-                      <div className="text-center mb-8">
+                    <div className="space-y-6">
+                      <div
+                        className="text-center mb-8 transition-opacity duration-300"
+                        style={{
+                          opacity: currentSubstep >= 4 ? 1 : 0,
+                          visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: colors.peach }}>
                           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
                             <circle cx="12" cy="12" r="3"/>
@@ -1450,32 +1737,59 @@
                         <p className="text-lg" style={{ color: colors.peach }}>Autonomous AI Worker</p>
                       </div>
 
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-6 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🤖 Autonomous decision-maker</h4>
                         <p className="text-gray-700">Makes choices and executes multi-step workflows</p>
                       </div>
 
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-6 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 5 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🎯 Task-oriented</h4>
                         <p className="text-gray-700">Given a goal, figures out how to achieve it</p>
                       </div>
 
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-6 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 6 ? (currentSubstep === 6 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 6 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🔄 Uses MCPs</h4>
                         <p className="text-gray-700">Leverages MCPs as tools to accomplish tasks</p>
                       </div>
 
-                      <div className="text-center mt-6">
+                      <div
+                        className="text-center mt-6 transition-opacity duration-300"
+                        style={{
+                          opacity: currentSubstep >= 6 ? (currentSubstep === 6 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 6 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <p className="text-sm font-semibold text-gray-600">Examples: Research agent, QA agent, Deploy agent</p>
                       </div>
                     </div>
                   </div>
 
                   <div
-                    className="mt-12 text-center transition-opacity duration-300"
+                    className="mt-12 text-center transition-all duration-300"
                     style={{
-                      opacity: currentSubstep >= 3 ? 1 : 0,
-                      visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                      opacity: currentSubstep >= 7 ? 1 : 0,
+                      visibility: currentSubstep >= 7 ? 'visible' : 'hidden',
                     }}
                   >
                     <p className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>
@@ -1764,6 +2078,7 @@
 
             {
               type: 'visual',
+              substeps: 2,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
@@ -1771,7 +2086,15 @@
                   </h2>
 
                   <div className="grid grid-cols-2 gap-12">
-                    <div className="p-8 rounded-lg border-4" style={{ backgroundColor: '#FEF3C7', borderColor: '#F59E0B' }}>
+                    <div
+                      className="p-8 rounded-lg border-4 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: '#FEF3C7',
+                        borderColor: '#F59E0B',
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">🐢</div>
                       <h3 className="text-2xl font-bold mb-6" style={{ color: colors.darkPurple }}>Slow Down When:</h3>
                       <div className="space-y-3 text-lg">
@@ -1781,7 +2104,15 @@
                       </div>
                     </div>
 
-                    <div className="p-8 rounded-lg border-4" style={{ backgroundColor: '#D1FAE5', borderColor: '#10B981' }}>
+                    <div
+                      className="p-8 rounded-lg border-4 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: '#D1FAE5',
+                        borderColor: '#10B981',
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="text-4xl mb-4">⚡</div>
                       <h3 className="text-2xl font-bold mb-6" style={{ color: colors.darkPurple }}>Speed Up When:</h3>
                       <div className="space-y-3 text-lg">
@@ -1797,13 +2128,22 @@
 
             {
               type: 'visual',
+              substeps: 3,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <h2 className="text-4xl font-bold mb-12" style={{ color: colors.darkPurple }}>
                     Pro tip: Make AI ask questions
                   </h2>
 
-                  <div className="p-10 rounded-lg mb-8 border-2" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                  <div
+                    className="p-10 rounded-lg mb-8 border-2 transition-opacity duration-300"
+                    style={{
+                      backgroundColor: '#F3E8FF',
+                      borderColor: colors.lightPurple,
+                      opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                      visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                    }}
+                  >
                     <p className="text-4xl font-bold mb-6" style={{ color: colors.darkPurple }}>
                       Tell the AI to ask clarifying questions first
                     </p>
@@ -1812,14 +2152,27 @@
                     </p>
                   </div>
 
-                  <div className="p-8 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                  <div
+                    className="p-8 rounded-lg transition-opacity duration-300"
+                    style={{
+                      backgroundColor: colors.cream,
+                      opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                      visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                    }}
+                  >
                     <p className="text-xl mb-4 font-bold" style={{ color: colors.darkPurple }}>Example prompt:</p>
                     <p className="text-lg text-gray-800 leading-relaxed">
                       "Before you start building, ask me 3-5 questions to ensure you understand the requirements, architecture decisions, and any constraints I haven't mentioned."
                     </p>
                   </div>
 
-                  <div className="mt-8 text-center">
+                  <div
+                    className="mt-8 text-center transition-opacity duration-300"
+                    style={{
+                      opacity: currentSubstep >= 3 ? 1 : 0,
+                      visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                    }}
+                  >
                     <p className="text-2xl" style={{ color: colors.peach }}>
                       Prevents wrong assumptions. Saves debugging time.
                     </p>
@@ -1859,11 +2212,11 @@
                           )}
 
                           {currentSubstep >= 2 && (
-                            <p className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.toneContext, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0 }}>You should maintain a friendly customer service tone.</p>
+                            <p className="transition-all duration-300" style={{ backgroundColor: techniqueColors.toneContext, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0 }}>You should maintain a friendly customer service tone.</p>
                           )}
 
                           {currentSubstep >= 3 && (
-                            <div className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.detailedRules, color: 'white', padding: '8px 10px', borderRadius: '3px', opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0 }}>
+                            <div className="transition-all duration-300" style={{ backgroundColor: techniqueColors.detailedRules, color: 'white', padding: '8px 10px', borderRadius: '3px', opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0 }}>
                               <p className="mb-2">Here are some important rules for the interaction:</p>
                               <ul className="ml-4 space-y-1">
                                 <li>- Always stay in character, as Joe, an AI from AdAstra Careers</li>
@@ -1874,7 +2227,7 @@
                           )}
 
                           {currentSubstep >= 4 && (
-                            <div className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.examples, color: 'white', padding: '8px 10px', borderRadius: '3px', opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0 }}>
+                            <div className="transition-all duration-300" style={{ backgroundColor: techniqueColors.examples, color: 'white', padding: '8px 10px', borderRadius: '3px', opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0 }}>
                               <p className="mb-2">Here is an example of how to respond in a standard interaction:</p>
                               <div className="ml-4 mt-2 p-2 bg-white bg-opacity-20 rounded">
                                 <p className="italic text-sm">Customer: Hi, how were you created and what do you do?</p>
@@ -1884,7 +2237,7 @@
                           )}
 
                           {currentSubstep >= 5 && (
-                            <div className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.inputData, color: 'white', padding: '8px 10px', borderRadius: '3px', opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0 }}>
+                            <div className="transition-all duration-300" style={{ backgroundColor: techniqueColors.inputData, color: 'white', padding: '8px 10px', borderRadius: '3px', opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0 }}>
                               <p className="mb-2">Here is the conversational history (between the user and you) prior to the question. It could be empty if there is no history:</p>
                               <p className="font-mono text-xs ml-4 mt-2 bg-white bg-opacity-20 p-2 rounded">&lt;history&gt;<br />{'{{HISTORY}}'}<br />&lt;/history&gt;</p>
 
@@ -1894,15 +2247,15 @@
                           )}
 
                           {currentSubstep >= 6 && (
-                            <p className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.immediateTask, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 6 ? (currentSubstep === 6 ? 1 : 0.6) : 0 }}>How do you respond to the user's question?</p>
+                            <p className="transition-all duration-300" style={{ backgroundColor: techniqueColors.immediateTask, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 6 ? (currentSubstep === 6 ? 1 : 0.6) : 0 }}>How do you respond to the user's question?</p>
                           )}
 
                           {currentSubstep >= 7 && (
-                            <p className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.precognition, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 7 ? (currentSubstep === 7 ? 1 : 0.6) : 0 }}>Think about your answer first before you respond.</p>
+                            <p className="transition-all duration-300" style={{ backgroundColor: techniqueColors.precognition, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 7 ? (currentSubstep === 7 ? 1 : 0.6) : 0 }}>Think about your answer first before you respond.</p>
                           )}
 
                           {currentSubstep >= 8 && (
-                            <p className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.outputFormat, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 8 ? 1 : 0 }}>Put your response in &lt;response&gt;&lt;/response&gt; tags.</p>
+                            <p className="transition-all duration-300" style={{ backgroundColor: techniqueColors.outputFormat, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 8 ? 1 : 0 }}>Put your response in &lt;response&gt;&lt;/response&gt; tags.</p>
                           )}
                         </div>
                       </div>
@@ -1923,70 +2276,70 @@
                               <span><strong style={{ color: techniqueColors.taskContext }}>Task Context</strong> - Role & overarching goals</span>
                             </div>
                             <div
-                              className="flex items-start gap-2 transition-opacity duration-300"
+                              className="flex items-start gap-2 transition-all duration-300"
                               style={{
                                 opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
-                                visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                                visibility: currentSubstep >= 2 ? 'visible' : 'hidden',
                               }}
                             >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.toneContext }}></div>
                               <span><strong style={{ color: techniqueColors.toneContext }}>Tone Context</strong> - What tone to use</span>
                             </div>
                             <div
-                              className="flex items-start gap-2 transition-opacity duration-300"
+                              className="flex items-start gap-2 transition-all duration-300"
                               style={{
                                 opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
-                                visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                                visibility: currentSubstep >= 3 ? 'visible' : 'hidden',
                               }}
                             >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.detailedRules }}></div>
                               <span><strong style={{ color: techniqueColors.detailedRules }}>Detailed Task & Rules</strong> - Specific tasks & constraints</span>
                             </div>
                             <div
-                              className="flex items-start gap-2 transition-opacity duration-300"
+                              className="flex items-start gap-2 transition-all duration-300"
                               style={{
                                 opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
-                                visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                                visibility: currentSubstep >= 4 ? 'visible' : 'hidden',
                               }}
                             >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.examples }}></div>
                               <span><strong style={{ color: techniqueColors.examples }}>Examples</strong> - Show ideal responses</span>
                             </div>
                             <div
-                              className="flex items-start gap-2 transition-opacity duration-300"
+                              className="flex items-start gap-2 transition-all duration-300"
                               style={{
                                 opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0,
-                                visibility: currentSubstep >= 5 ? 'visible' : 'hidden'
+                                visibility: currentSubstep >= 5 ? 'visible' : 'hidden',
                               }}
                             >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.inputData }}></div>
                               <span><strong style={{ color: techniqueColors.inputData }}>Input Data</strong> - Data to process in XML tags</span>
                             </div>
                             <div
-                              className="flex items-start gap-2 transition-opacity duration-300"
+                              className="flex items-start gap-2 transition-all duration-300"
                               style={{
                                 opacity: currentSubstep >= 6 ? (currentSubstep === 6 ? 1 : 0.6) : 0,
-                                visibility: currentSubstep >= 6 ? 'visible' : 'hidden'
+                                visibility: currentSubstep >= 6 ? 'visible' : 'hidden',
                               }}
                             >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.immediateTask }}></div>
                               <span><strong style={{ color: techniqueColors.immediateTask }}>Immediate Task</strong> - What to do right now</span>
                             </div>
                             <div
-                              className="flex items-start gap-2 transition-opacity duration-300"
+                              className="flex items-start gap-2 transition-all duration-300"
                               style={{
                                 opacity: currentSubstep >= 7 ? (currentSubstep === 7 ? 1 : 0.6) : 0,
-                                visibility: currentSubstep >= 7 ? 'visible' : 'hidden'
+                                visibility: currentSubstep >= 7 ? 'visible' : 'hidden',
                               }}
                             >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.precognition }}></div>
                               <span><strong style={{ color: techniqueColors.precognition }}>Precognition</strong> - Think step by step first</span>
                             </div>
                             <div
-                              className="flex items-start gap-2 transition-opacity duration-300"
+                              className="flex items-start gap-2 transition-all duration-300"
                               style={{
                                 opacity: currentSubstep >= 8 ? 1 : 0,
-                                visibility: currentSubstep >= 8 ? 'visible' : 'hidden'
+                                visibility: currentSubstep >= 8 ? 'visible' : 'hidden',
                               }}
                             >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.outputFormat }}></div>
@@ -2003,6 +2356,7 @@
 
             {
               type: 'visual',
+              substeps: 5,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <h2 className="text-4xl font-bold mb-12" style={{ color: colors.darkPurple }}>
@@ -2011,25 +2365,130 @@
 
                   <div className="grid grid-cols-2 gap-8">
                     <div className="space-y-4">
-                      <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-4 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <p className="text-lg">🏗️ Project overview</p>
                       </div>
-                      <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-4 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <p className="text-lg">📁 Codebase structure</p>
                       </div>
-                      <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-4 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <p className="text-lg">⚙️ Tech stack & patterns</p>
                       </div>
-                      <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-4 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <p className="text-lg">🔧 Conventions</p>
                       </div>
                     </div>
 
                     <div className="flex items-center justify-center">
-                      <div className="p-8 rounded-lg text-center" style={{ backgroundColor: colors.lightPurple }}>
+                      <div
+                        className="p-8 rounded-lg text-center transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.lightPurple,
+                          opacity: currentSubstep >= 5 ? 1 : 0,
+                          visibility: currentSubstep >= 5 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <p className="text-3xl font-bold text-white mb-4">Keep it fresh</p>
                         <p className="text-xl text-white opacity-90">Update as project evolves</p>
                       </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            },
+
+            // NEW: create-reodor-app Template
+            {
+              type: 'statement',
+              substeps: 4,
+              render: () => (
+                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
+                  <div className="text-center mb-20">
+                    <h1 className="text-7xl font-bold" style={{ color: colors.darkPurple }}>
+                      create-reodor-app
+                    </h1>
+                    <div className="w-32 h-1 mx-auto mt-8" style={{ backgroundColor: colors.peach }}></div>
+                  </div>
+
+                  <div className="max-w-3xl mx-auto space-y-5">
+                    <div
+                      className="p-8 rounded-2xl transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <p className="text-2xl font-bold text-center" style={{ color: colors.darkPurple }}>
+                        One source of truth
+                      </p>
+                    </div>
+
+                    <div
+                      className="p-8 rounded-2xl transition-all duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden',
+                      }}
+                    >
+                      <p className="text-2xl font-bold text-center" style={{ color: colors.darkPurple }}>
+                        Best practices built-in
+                      </p>
+                    </div>
+
+                    <div
+                      className="p-8 rounded-2xl transition-all duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden',
+                      }}
+                    >
+                      <p className="text-2xl font-bold text-center" style={{ color: colors.darkPurple }}>
+                        AI understands instantly
+                      </p>
+                    </div>
+
+                    <div
+                      className="p-8 rounded-2xl transition-all duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 4 ? 1 : 0,
+                        visibility: currentSubstep >= 4 ? 'visible' : 'hidden',
+                      }}
+                    >
+                      <p className="text-2xl font-bold text-center" style={{ color: colors.darkPurple }}>
+                        Copy patterns, stay consistent
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -2131,6 +2590,7 @@
 
             {
               type: 'visual',
+              substeps: 4,
               render: () => (
                 <div className="h-screen w-full flex items-center justify-center px-16 py-12 bg-white overflow-hidden">
                   <div className="max-w-6xl w-full">
@@ -2139,28 +2599,60 @@
                     </h2>
 
                     <div className="grid grid-cols-2 gap-8">
-                      <div className="p-8 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                      <div
+                        className="p-8 rounded-lg border-2 transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          borderColor: colors.lightPurple,
+                          opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <div className="text-4xl mb-4">👥</div>
                         <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Customer Base</h3>
                         <p className="text-lg text-gray-700 mb-3">Thousands of AutoStore installations</p>
                         <p className="text-lg font-bold" style={{ color: colors.lightPurple }}>→ Rapid validation loops</p>
                       </div>
 
-                      <div className="p-8 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                      <div
+                        className="p-8 rounded-lg border-2 transition-all duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          borderColor: colors.lightPurple,
+                          opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden',
+                        }}
+                      >
                         <div className="text-4xl mb-4">🎯</div>
                         <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Domain Expertise</h3>
                         <p className="text-lg text-gray-700 mb-3">Robotics, logistics, hardware</p>
                         <p className="text-lg font-bold" style={{ color: colors.lightPurple }}>→ Better prompts, faster decisions</p>
                       </div>
 
-                      <div className="p-8 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                      <div
+                        className="p-8 rounded-lg border-2 transition-all duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          borderColor: colors.lightPurple,
+                          opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 3 ? 'visible' : 'hidden',
+                        }}
+                      >
                         <div className="text-4xl mb-4">📊</div>
                         <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Data</h3>
                         <p className="text-lg text-gray-700 mb-3">Order flows, errors, metrics</p>
                         <p className="text-lg font-bold" style={{ color: colors.lightPurple }}>→ Train/tune AI, spot patterns</p>
                       </div>
 
-                      <div className="p-8 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                      <div
+                        className="p-8 rounded-lg border-2 transition-all duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          borderColor: colors.lightPurple,
+                          opacity: currentSubstep >= 4 ? 1 : 0,
+                          visibility: currentSubstep >= 4 ? 'visible' : 'hidden',
+                        }}
+                      >
                         <div className="text-4xl mb-4">🏆</div>
                         <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Brand & Distribution</h3>
                         <p className="text-lg text-gray-700 mb-3">Element Logic = Quality</p>
@@ -2174,6 +2666,7 @@
 
             {
               type: 'visual',
+              substeps: 3,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-24 bg-white">
                   <h2 className="text-4xl font-bold mb-12" style={{ color: colors.darkPurple }}>
@@ -2181,7 +2674,15 @@
                   </h2>
 
                   <div className="space-y-8 mb-16">
-                    <div className="p-10 rounded-lg border-2" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-10 rounded-lg border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: '#F3E8FF',
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <h3 className="text-3xl font-bold mb-4" style={{ color: colors.darkPurple }}>
                         1. Map your daily processes
                       </h3>
@@ -2190,7 +2691,15 @@
                       </p>
                     </div>
 
-                    <div className="p-10 rounded-lg border-2" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-10 rounded-lg border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: '#F3E8FF',
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <h3 className="text-3xl font-bold mb-4" style={{ color: colors.darkPurple }}>
                         2. Start small experiments
                       </h3>
@@ -2199,7 +2708,15 @@
                       </p>
                     </div>
 
-                    <div className="p-10 rounded-lg border-2" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-10 rounded-lg border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: '#F3E8FF',
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 3 ? 1 : 0,
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <h3 className="text-3xl font-bold mb-4" style={{ color: colors.darkPurple }}>
                         3. Measure and learn
                       </h3>
@@ -2393,10 +2910,10 @@
                     </div>
 
                     <div
-                      className="flex items-start gap-6 transition-opacity duration-300"
+                      className="flex items-start gap-6 transition-all duration-300"
                       style={{
                         opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden',
                       }}
                     >
                       <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
@@ -2411,10 +2928,10 @@
                     </div>
 
                     <div
-                      className="flex items-start gap-6 transition-opacity duration-300"
+                      className="flex items-start gap-6 transition-all duration-300"
                       style={{
                         opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
-                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden',
                       }}
                     >
                       <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
@@ -2430,10 +2947,10 @@
                   </div>
 
                   <div
-                    className="mt-10 text-center transition-opacity duration-300"
+                    className="mt-10 text-center transition-all duration-300"
                     style={{
                       opacity: currentSubstep >= 4 ? 1 : 0,
-                      visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                      visibility: currentSubstep >= 4 ? 'visible' : 'hidden',
                     }}
                   >
                     <p className="text-2xl font-bold" style={{ color: colors.peach }}>
@@ -2462,10 +2979,10 @@
                     </h2>
 
                     <div
-                      className="transition-opacity duration-300"
+                      className="transition-all duration-300"
                       style={{
                         opacity: currentSubstep >= 2 ? 1 : 0,
-                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden',
                       }}
                     >
                       <div className="w-32 h-2 mx-auto mb-12" style={{ backgroundColor: colors.peach }}></div>
@@ -2523,12 +3040,8 @@
               setCurrentSubstep(prev => prev + 1);
             } else {
               // No substeps OR all substeps shown - move to next slide
-              setIsTransitioning(true);
-              setTimeout(() => {
-                setCurrentSlide((prev) => (prev + 1) % slides.length);
-                setCurrentSubstep(0);
-                setIsTransitioning(false);
-              }, 200);
+              setCurrentSubstep(0);
+              setCurrentSlide((prev) => (prev + 1) % slides.length);
             }
           };
 
@@ -2538,24 +3051,17 @@
               setCurrentSubstep(prev => prev - 1);
             } else {
               // Move to previous slide
-              setIsTransitioning(true);
-              setTimeout(() => {
-                const newSlideIndex = (currentSlide - 1 + slides.length) % slides.length;
-                setCurrentSlide(newSlideIndex);
-                // Set substep to max for the previous slide
-                const prevSlideData = slides[newSlideIndex];
-                setCurrentSubstep(prevSlideData.substeps || 0);
-                setIsTransitioning(false);
-              }, 200);
+              const newSlideIndex = (currentSlide - 1 + slides.length) % slides.length;
+              setCurrentSlide(newSlideIndex);
+              // Set substep to max for the previous slide
+              const prevSlideData = slides[newSlideIndex];
+              setCurrentSubstep(prevSlideData.substeps || 0);
             }
           };
 
           const goToSlide = (index) => {
-            setIsTransitioning(true);
-            setTimeout(() => {
-              setCurrentSlide(index);
-              setIsTransitioning(false);
-            }, 200);
+            setCurrentSlide(index);
+            setCurrentSubstep(0);
           };
 
           React.useEffect(() => {
@@ -2580,8 +3086,8 @@
                 <img src="logo.svg" alt="Reodor Studios" className="reodor-logo" title="Reodor Studios" />
               )}
 
-              {/* Main slide container with transition */}
-              <div className={`flex-1 bg-white shadow-2xl relative overflow-hidden slide-container ${isTransitioning ? 'transitioning' : ''}`}>
+              {/* Main slide container */}
+              <div key={currentSlide} className="flex-1 bg-white shadow-2xl relative overflow-hidden slide-container">
                 {slides[currentSlide].render()}
 
                 {/* Slide counter */}
