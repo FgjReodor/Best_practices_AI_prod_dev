@@ -97,20 +97,19 @@
             {
               type: 'title',
               timing: 'fast',
+              hideLogo: true,
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center items-center text-center px-16" style={{ backgroundColor: colors.darkPurple }}>
-                  <div className="mb-8">
-                    <div className="text-white font-bold text-2xl tracking-wider mb-2">REODOR STUDIOS</div>
-                    <div className="w-16 h-1 mx-auto" style={{ backgroundColor: colors.peach }}></div>
+                <div className="h-screen w-full flex flex-col justify-between px-32 py-32" style={{ backgroundColor: '#1a1a2e' }}>
+                  <div className="flex-1 flex items-center max-w-7xl">
+                    <h1 className="text-6xl font-bold leading-tight" style={{ color: '#c8b6ff' }}>
+                      Best Practices for AI–Powered<br />Product Development
+                    </h1>
                   </div>
-                  <h1 className="text-6xl font-bold text-white mb-6 leading-tight">
-                    Best Practices for<br />AI-Powered Product Development
-                  </h1>
-                  <p className="text-2xl text-white opacity-90 mb-12">
-                    Presented for Element Logic
-                  </p>
-                  <div className="text-white text-sm opacity-75">
-                    Reodor Studios • 2025
+                  <div className="max-w-7xl w-full">
+                    <div className="text-white">
+                      <p className="text-2xl mb-2">Fredrik Gran-Jansen</p>
+                      <p className="text-xl opacity-90">Reodor Studios • 2025</p>
+                    </div>
                   </div>
                 </div>
               )
@@ -120,60 +119,96 @@
             {
               type: 'visual',
               timing: 'fast',
+              substeps: 5, // Progressive reveal: 5 agenda items
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-20 bg-white">
-                  <h2 className="text-5xl font-bold mb-12 text-center" style={{ color: colors.darkPurple }}>
+                <div className="h-screen w-full flex flex-col justify-center px-20 py-16 bg-white overflow-hidden">
+                  <h2 className="text-4xl font-bold mb-10 text-center" style={{ color: colors.darkPurple }}>
                     Today's Journey
                   </h2>
 
-                  <div className="max-w-4xl mx-auto space-y-5">
-                    <div className="flex items-center gap-6 p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-2xl font-bold">I</span>
+                  <div className="max-w-4xl mx-auto flex flex-col gap-4" style={{ minHeight: '450px' }}>
+                    <div
+                      className="flex items-center gap-5 p-5 rounded-lg transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
+                        <span className="text-white text-xl font-bold">I</span>
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold" style={{ color: colors.darkPurple }}>The Shift</h3>
-                        <p className="text-lg text-gray-700">How AI changed product development economics</p>
+                        <h3 className="text-xl font-bold" style={{ color: colors.darkPurple }}>The Shift</h3>
+                        <p className="text-base text-gray-700">How AI changed product development economics</p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-6 p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-2xl font-bold">II</span>
+                    <div
+                      className="flex items-center gap-5 p-5 rounded-lg transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
+                        <span className="text-white text-xl font-bold">II</span>
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold" style={{ color: colors.darkPurple }}>Proof</h3>
-                        <p className="text-lg text-gray-700">Real case study: 5 weeks, 1 person, $2M value</p>
+                        <h3 className="text-xl font-bold" style={{ color: colors.darkPurple }}>Use Case</h3>
+                        <p className="text-base text-gray-700">Real-world example</p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-6 p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-2xl font-bold">III</span>
+                    <div
+                      className="flex items-center gap-5 p-5 rounded-lg transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
+                        <span className="text-white text-xl font-bold">III</span>
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold" style={{ color: colors.darkPurple }}>New Landscape</h3>
-                        <p className="text-lg text-gray-700">The AI development ecosystem</p>
+                        <h3 className="text-xl font-bold" style={{ color: colors.darkPurple }}>How we build today</h3>
+                        <p className="text-base text-gray-700">The AI development ecosystem</p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-6 p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-2xl font-bold">IV</span>
+                    <div
+                      className="flex items-center gap-5 p-5 rounded-lg transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
+                        <span className="text-white text-xl font-bold">IV</span>
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold" style={{ color: colors.darkPurple }}>Safe Principles</h3>
-                        <p className="text-lg text-gray-700">How to work effectively with AI</p>
+                        <h3 className="text-xl font-bold" style={{ color: colors.darkPurple }}>Safe Principles</h3>
+                        <p className="text-base text-gray-700">How to work effectively with AI</p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-6 p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
+                    <div
+                      className="flex items-center gap-5 p-5 rounded-lg transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 5 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <div className="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
                         <span className="text-white text-2xl font-bold">V</span>
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold" style={{ color: colors.darkPurple }}>Inspiration</h3>
-                        <p className="text-lg text-gray-700">What this means for you</p>
+                        <h3 className="text-xl font-bold" style={{ color: colors.darkPurple }}>What this means for you</h3>
+                        <p className="text-base text-gray-700">Practical next steps</p>
                       </div>
                     </div>
                   </div>
@@ -185,6 +220,7 @@
             {
               type: 'statement',
               timing: 'fast',
+              substeps: 3, // Progressive reveal: 3 boxes
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <div className="max-w-5xl mx-auto">
@@ -192,8 +228,15 @@
                       Who We Are
                     </h2>
 
-                    <div className="space-y-6 mb-12">
-                      <div className="p-10 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                    <div className="flex flex-col gap-6 mb-12" style={{ minHeight: '400px' }}>
+                      <div
+                        className="p-10 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <div className="flex items-center gap-6 mb-4">
                           <div className="text-5xl">🏢</div>
                           <h3 className="text-3xl font-bold" style={{ color: colors.darkPurple }}>Corporate Innovation</h3>
@@ -203,7 +246,14 @@
                         </p>
                       </div>
 
-                      <div className="p-10 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-10 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <div className="flex items-center gap-6">
                           <div className="text-5xl">🚀</div>
                           <div>
@@ -213,7 +263,14 @@
                         </div>
                       </div>
 
-                      <div className="p-10 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                      <div
+                        className="p-10 rounded-lg transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <div className="flex items-center gap-6">
                           <div className="text-5xl">👥</div>
                           <div className="flex-1">
@@ -233,44 +290,74 @@
             {
               type: 'visual',
               timing: 'medium',
+              substeps: 4, // Progressive reveal: 3 metrics + 1 comparison
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-5xl font-bold mb-16 text-center" style={{ color: colors.darkPurple }}>
+                <div className="h-screen w-full flex flex-col justify-center px-20 py-12 bg-white overflow-hidden">
+                  <h2 className="text-4xl font-bold mb-12 text-center" style={{ color: colors.darkPurple }}>
                     Recent Project
                   </h2>
 
-                  <div className="max-w-4xl mx-auto space-y-8">
-                    <div className="flex items-center gap-6 p-8 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                  <div className="max-w-4xl mx-auto flex flex-col gap-6" style={{ minHeight: '450px' }}>
+                    <div
+                      className="flex items-center gap-6 p-6 rounded-lg transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
                         <span className="text-white text-2xl font-bold">⏱️</span>
                       </div>
                       <div>
-                        <p className="text-3xl font-bold" style={{ color: colors.darkPurple }}>5 weeks</p>
-                        <p className="text-xl text-gray-700">Timeline</p>
+                        <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>5 weeks</p>
+                        <p className="text-lg text-gray-700">Timeline</p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-6 p-8 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                    <div
+                      className="flex items-center gap-6 p-6 rounded-lg transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
                         <span className="text-white text-2xl font-bold">👤</span>
                       </div>
                       <div>
-                        <p className="text-3xl font-bold" style={{ color: colors.darkPurple }}>1 full-time employee</p>
-                        <p className="text-xl text-gray-700">Team size</p>
+                        <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>1 full-time employee</p>
+                        <p className="text-lg text-gray-700">Team size</p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-6 p-8 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                    <div
+                      className="flex items-center gap-6 p-6 rounded-lg transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
                         <span className="text-white text-2xl font-bold">💰</span>
                       </div>
                       <div>
-                        <p className="text-3xl font-bold" style={{ color: colors.darkPurple }}>$2M in yearly savings</p>
-                        <p className="text-xl text-gray-700">Validated value</p>
+                        <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>$2M in yearly savings</p>
+                        <p className="text-lg text-gray-700">Validated value</p>
                       </div>
                     </div>
 
-                    <div className="mt-12 p-8 rounded-lg border-4" style={{ borderColor: colors.peach, backgroundColor: '#FEF7F3' }}>
+                    <div
+                      className="p-6 rounded-lg border-4 transition-opacity duration-300"
+                      style={{
+                        borderColor: colors.peach,
+                        backgroundColor: '#FEF7F3',
+                        opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <p className="text-2xl text-center font-semibold" style={{ color: colors.darkPurple }}>
                         Traditional approach: 3 people, 5 months
                       </p>
@@ -413,178 +500,15 @@
             },
 
             {
-              type: 'visual',
-              render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
-                    Three Game-Changing Breakthroughs
-                  </h2>
-
-                  <div className="grid grid-cols-3 gap-8">
-                    <div className="p-8 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6" style={{ backgroundColor: colors.lightPurple }}>
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                        </svg>
-                      </div>
-                      <h3 className="text-2xl font-bold mb-4" style={{ color: colors.darkPurple }}>
-                        Vibecoding
-                      </h3>
-                      <p className="text-lg text-gray-700 mb-4">
-                        Describe app → Get working code in hours
-                      </p>
-                      <p className="text-sm text-gray-600 font-semibold">
-                        Claude Code, Cursor, v0
-                      </p>
-                    </div>
-
-                    <div className="p-8 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6" style={{ backgroundColor: colors.lightPurple }}>
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                          <line x1="12" y1="22.08" x2="12" y2="12"/>
-                        </svg>
-                      </div>
-                      <h3 className="text-2xl font-bold mb-4" style={{ color: colors.darkPurple }}>
-                        Massive Context
-                      </h3>
-                      <p className="text-lg text-gray-700 mb-4">
-                        LLMs hold entire codebase in memory
-                      </p>
-                      <p className="text-sm text-gray-600 font-semibold">
-                        1M+ tokens • 750K words
-                      </p>
-                    </div>
-
-                    <div className="p-8 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6" style={{ backgroundColor: colors.lightPurple }}>
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                          <circle cx="12" cy="12" r="3"/>
-                          <path d="M12 1v6m0 6v6m-8.66-8.66l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6m-8.66 8.66l4.24-4.24m4.24-4.24l4.24-4.24"/>
-                        </svg>
-                      </div>
-                      <h3 className="text-2xl font-bold mb-4" style={{ color: colors.darkPurple }}>
-                        Agents & MCPs
-                      </h3>
-                      <p className="text-lg text-gray-700 mb-4">
-                        AI reads designs, docs, automates workflows
-                      </p>
-                      <p className="text-sm text-gray-600 font-semibold">
-                        Figma MCP, custom agents
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-12 text-center">
-                    <p className="text-2xl font-semibold" style={{ color: colors.peach }}>
-                      The tools didn't just get better. They fundamentally changed what's possible.
-                    </p>
-                  </div>
-                </div>
-              )
-            },
-
-            // NEW: MCP vs Agent
-            {
-              type: 'visual',
-              timing: 'medium',
-              render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-4xl font-bold mb-16 text-center" style={{ color: colors.darkPurple }}>
-                    MCP vs Agent: What's the Difference?
-                  </h2>
-
-                  <div className="grid grid-cols-2 gap-12 max-w-6xl mx-auto">
-                    {/* MCP Column */}
-                    <div className="space-y-6">
-                      <div className="text-center mb-8">
-                        <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: colors.lightPurple }}>
-                          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                            <rect x="3" y="3" width="18" height="18" rx="2"/>
-                            <path d="M3 9h18M9 21V9"/>
-                          </svg>
-                        </div>
-                        <h3 className="text-3xl font-bold" style={{ color: colors.darkPurple }}>MCP</h3>
-                        <p className="text-lg" style={{ color: colors.lightPurple }}>Model Context Protocol</p>
-                      </div>
-
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🔌 Extends AI capabilities</h4>
-                        <p className="text-gray-700">Connects LLMs to external data sources and tools</p>
-                      </div>
-
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🛠️ Tool provider</h4>
-                        <p className="text-gray-700">Gives AI access to APIs, databases, file systems</p>
-                      </div>
-
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>📦 Reusable</h4>
-                        <p className="text-gray-700">One MCP server can serve multiple AI applications</p>
-                      </div>
-
-                      <div className="text-center mt-6">
-                        <p className="text-sm font-semibold text-gray-600">Examples: Figma MCP, GitHub MCP, Postgres MCP</p>
-                      </div>
-                    </div>
-
-                    {/* Agent Column */}
-                    <div className="space-y-6">
-                      <div className="text-center mb-8">
-                        <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: colors.peach }}>
-                          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                            <circle cx="12" cy="12" r="3"/>
-                            <path d="M12 1v6m0 6v6m-8.66-8.66l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6m-8.66 8.66l4.24-4.24m4.24-4.24l4.24-4.24"/>
-                          </svg>
-                        </div>
-                        <h3 className="text-3xl font-bold" style={{ color: colors.darkPurple }}>Agent</h3>
-                        <p className="text-lg" style={{ color: colors.peach }}>Autonomous AI Worker</p>
-                      </div>
-
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🤖 Autonomous decision-maker</h4>
-                        <p className="text-gray-700">Makes choices and executes multi-step workflows</p>
-                      </div>
-
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🎯 Task-oriented</h4>
-                        <p className="text-gray-700">Given a goal, figures out how to achieve it</p>
-                      </div>
-
-                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🔄 Uses MCPs</h4>
-                        <p className="text-gray-700">Leverages MCPs as tools to accomplish tasks</p>
-                      </div>
-
-                      <div className="text-center mt-6">
-                        <p className="text-sm font-semibold text-gray-600">Examples: Research agent, QA agent, Deploy agent</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-12 text-center">
-                    <p className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>
-                      Think: <span style={{ color: colors.lightPurple }}>MCPs are tools</span>, <span style={{ color: colors.peach }}>Agents are workers</span>
-                    </p>
-                  </div>
-                </div>
-              )
-            },
-
-            {
               type: 'section',
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center items-center" style={{ backgroundColor: colors.darkPurple }}>
+                <div className="h-screen w-full flex flex-col justify-center items-center bg-white">
                   <div className="text-center">
-                    <div className="text-white text-xl mb-4 opacity-75">ACT II</div>
-                    <h1 className="text-7xl font-bold text-white mb-8">
-                      Proof
+                    <div className="text-xl mb-4 opacity-50" style={{ color: colors.darkPurple }}>ACT II</div>
+                    <h1 className="text-8xl font-bold mb-8" style={{ color: colors.darkPurple }}>
+                      Use Case
                     </h1>
                     <div className="w-32 h-1 mx-auto" style={{ backgroundColor: colors.peach }}></div>
-                    <p className="text-2xl text-white mt-8 opacity-90">
-                      Case Study: 5 Weeks, 1 Person, $2M Value
-                    </p>
                   </div>
                 </div>
               )
@@ -596,6 +520,7 @@
             {
               type: 'visual',
               timing: 'medium',
+              substeps: 3, // Progressive reveal: 3 context boxes
               render: () => (
                 <div className="h-screen w-full flex items-center justify-center px-16 py-12 bg-white overflow-hidden">
                   <div className="max-w-5xl w-full">
@@ -606,8 +531,16 @@
                       </h2>
                     </div>
 
-                    <div className="space-y-4 mb-8">
-                      <div className="p-6 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.peach }}>
+                    <div className="flex flex-col gap-4 mb-8" style={{ minHeight: '350px' }}>
+                      <div
+                        className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                        style={{
+                          backgroundColor: colors.cream,
+                          borderColor: colors.peach,
+                          opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <h3 className="text-xl font-bold mb-3" style={{ color: colors.darkPurple }}>
                           These insights come from:
                         </h3>
@@ -618,7 +551,15 @@
                         </div>
                       </div>
 
-                      <div className="p-6 rounded-lg border-2" style={{ backgroundColor: '#FEE2E2', borderColor: '#EF4444' }}>
+                      <div
+                        className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                        style={{
+                          backgroundColor: '#FEE2E2',
+                          borderColor: '#EF4444',
+                          opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <h3 className="text-xl font-bold mb-3 text-red-800">
                           Your situation may differ if you have:
                         </h3>
@@ -627,7 +568,15 @@
                         </div>
                       </div>
 
-                      <div className="p-6 rounded-lg border-2" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                      <div
+                        className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                        style={{
+                          backgroundColor: '#F3E8FF',
+                          borderColor: colors.lightPurple,
+                          opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                          visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                        }}
+                      >
                         <h3 className="text-xl font-bold mb-3" style={{ color: colors.darkPurple }}>
                           AI accelerates validation, not everything
                         </h3>
@@ -635,15 +584,6 @@
                           <p><strong>Still needs seniors:</strong> Architecture • Security • Performance • Deployment</p>
                         </div>
                       </div>
-                    </div>
-
-                    <div className="p-6 rounded-lg text-center" style={{ backgroundColor: colors.darkPurple }}>
-                      <p className="text-xl font-bold text-white mb-2">
-                        The question isn't "Can we copy this?"
-                      </p>
-                      <p className="text-2xl font-bold text-white">
-                        It's "What can we do differently in OUR context?"
-                      </p>
                     </div>
                   </div>
                 </div>
@@ -685,13 +625,20 @@
 
             {
               type: 'visual',
+              substeps: 4, // Progressive reveal: 3 challenges + 1 conclusion
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <h2 className="text-4xl font-bold mb-12" style={{ color: colors.darkPurple }}>
                     The Challenge
                   </h2>
-                  <div className="space-y-8">
-                    <div className="flex items-start gap-6">
+                  <div className="flex flex-col gap-8" style={{ minHeight: '450px' }}>
+                    <div
+                      className="flex items-start gap-6 transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.peach }}>
                         <span className="text-3xl">📧</span>
                       </div>
@@ -701,7 +648,13 @@
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-6">
+                    <div
+                      className="flex items-start gap-6 transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.peach }}>
                         <span className="text-3xl">👨‍💼</span>
                       </div>
@@ -711,7 +664,13 @@
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-6">
+                    <div
+                      className="flex items-start gap-6 transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.peach }}>
                         <span className="text-3xl">🔄</span>
                       </div>
@@ -721,7 +680,14 @@
                       </div>
                     </div>
                   </div>
-                  <div className="mt-12 p-8 rounded-lg text-center" style={{ backgroundColor: colors.cream }}>
+                  <div
+                    className="mt-12 p-8 rounded-lg text-center transition-opacity duration-300"
+                    style={{
+                      backgroundColor: colors.cream,
+                      opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
+                      visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                    }}
+                  >
                     <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>
                       Teams overwhelmed. Process bottlenecked.
                     </p>
@@ -856,44 +822,36 @@
               type: 'visual',
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>What we built: Backend</h2>
+                  <div className="flex items-baseline justify-between mb-12">
+                    <h2 className="text-5xl font-bold" style={{ color: colors.darkPurple }}>What we built: Backend</h2>
+                    <div className="text-sm font-bold px-6 py-2 rounded-full" style={{ backgroundColor: colors.lightPurple, color: 'white' }}>
+                      4.5 WEEKS
+                    </div>
+                  </div>
 
-                  <div className="text-sm font-semibold mb-8 opacity-50" style={{ color: colors.darkPurple }}>4.5 WEEKS</div>
-
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-xl">✓</span>
-                      </div>
-                      <p className="text-2xl" style={{ color: colors.darkPurple }}>Detects data from emails</p>
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                      <div className="text-4xl mb-4">📧</div>
+                      <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Email Data Detection</h3>
+                      <p className="text-lg text-gray-700">Automatically extracts structured data from customer emails</p>
                     </div>
 
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-xl">✓</span>
-                      </div>
-                      <p className="text-2xl" style={{ color: colors.darkPurple }}>Creates machine-readable CSVs</p>
+                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                      <div className="text-4xl mb-4">📊</div>
+                      <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>CSV Generation</h3>
+                      <p className="text-lg text-gray-700">Creates machine-readable files for legacy systems</p>
                     </div>
 
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-xl">✓</span>
-                      </div>
-                      <p className="text-2xl" style={{ color: colors.darkPurple }}>Auto-uploads to legacy systems</p>
+                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                      <div className="text-4xl mb-4">🔄</div>
+                      <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Auto-Upload</h3>
+                      <p className="text-lg text-gray-700">Seamless integration with existing infrastructure</p>
                     </div>
 
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-xl">✓</span>
-                      </div>
-                      <p className="text-2xl" style={{ color: colors.darkPurple }}>Identifies missing information</p>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-xl">✓</span>
-                      </div>
-                      <p className="text-2xl" style={{ color: colors.darkPurple }}>Automated customer communication</p>
+                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                      <div className="text-4xl mb-4">🔍</div>
+                      <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Smart Validation</h3>
+                      <p className="text-lg text-gray-700">Identifies missing information & automates follow-ups</p>
                     </div>
                   </div>
                 </div>
@@ -904,35 +862,31 @@
               type: 'visual',
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>What we built: Frontend</h2>
-
-                  <div className="text-sm font-semibold mb-8 opacity-50" style={{ color: colors.darkPurple }}>0.5 WEEKS</div>
-
-                  <div className="space-y-6 mb-12">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.peach }}>
-                        <span className="text-white text-xl">✓</span>
-                      </div>
-                      <p className="text-2xl" style={{ color: colors.darkPurple }}>Out of scope, but easy with AI</p>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.peach }}>
-                        <span className="text-white text-xl">✓</span>
-                      </div>
-                      <p className="text-2xl" style={{ color: colors.darkPurple }}>Non-technical team monitoring</p>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.peach }}>
-                        <span className="text-white text-xl">✓</span>
-                      </div>
-                      <p className="text-2xl" style={{ color: colors.darkPurple }}>Substantially improved impression</p>
+                  <div className="flex items-baseline justify-between mb-12">
+                    <h2 className="text-5xl font-bold" style={{ color: colors.darkPurple }}>What we built: Frontend</h2>
+                    <div className="text-sm font-bold px-6 py-2 rounded-full" style={{ backgroundColor: colors.peach, color: 'white' }}>
+                      0.5 WEEKS
                     </div>
                   </div>
-
-                  <div className="p-8 rounded-lg text-center" style={{ backgroundColor: '#F3E8FF' }}>
-                    <p className="text-3xl font-bold" style={{ color: colors.darkPurple }}>
+                  <div className="grid grid-cols-3 gap-6 mb-8">
+                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                      <div className="text-4xl mb-4">🚀</div>
+                      <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Fast Delivery</h3>
+                      <p className="text-lg text-gray-700">Out of scope, but easy with AI</p>
+                    </div>
+                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                      <div className="text-4xl mb-4">👥</div>
+                      <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Team Access</h3>
+                      <p className="text-lg text-gray-700">Non-technical team monitoring</p>
+                    </div>
+                    <div className="p-8 rounded-2xl border-2 transition-all hover:scale-105" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                      <div className="text-4xl mb-4">✨</div>
+                      <h3 className="text-2xl font-bold mb-3" style={{ color: colors.darkPurple }}>Polish</h3>
+                      <p className="text-lg text-gray-700">Substantially improved impression</p>
+                    </div>
+                  </div>
+                  <div className="p-8 rounded-2xl text-center" style={{ backgroundColor: colors.lightPurple }}>
+                    <p className="text-3xl font-bold text-white">
                       AI made the "nice-to-have" trivial
                     </p>
                   </div>
@@ -961,23 +915,26 @@
               type: 'visual',
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
+                  <h2 className="text-5xl font-bold mb-16" style={{ color: colors.darkPurple }}>
                     Here's the point
                   </h2>
 
-                  <div className="space-y-8 mb-12">
-                    <div className="text-2xl" style={{ color: colors.darkPurple }}>
-                      ✓ This is a POC
+                  <div className="grid grid-cols-3 gap-6 mb-12">
+                    <div className="p-8 rounded-2xl border-2" style={{ backgroundColor: colors.cream, borderColor: colors.peach }}>
+                      <div className="text-4xl mb-4">🧪</div>
+                      <h3 className="text-2xl font-bold" style={{ color: colors.darkPurple }}>This is a POC</h3>
                     </div>
-                    <div className="text-2xl" style={{ color: colors.darkPurple }}>
-                      ✓ It's not perfect
+                    <div className="p-8 rounded-2xl border-2" style={{ backgroundColor: colors.cream, borderColor: colors.peach }}>
+                      <div className="text-4xl mb-4">⚙️</div>
+                      <h3 className="text-2xl font-bold" style={{ color: colors.darkPurple }}>It's not perfect</h3>
                     </div>
-                    <div className="text-2xl" style={{ color: colors.darkPurple }}>
-                      ✓ It's not scaled
+                    <div className="p-8 rounded-2xl border-2" style={{ backgroundColor: colors.cream, borderColor: colors.peach }}>
+                      <div className="text-4xl mb-4">📊</div>
+                      <h3 className="text-2xl font-bold" style={{ color: colors.darkPurple }}>It's not scaled</h3>
                     </div>
                   </div>
 
-                  <div className="p-10 rounded-lg text-center" style={{ backgroundColor: colors.lightPurple }}>
+                  <div className="p-10 rounded-2xl text-center" style={{ backgroundColor: colors.darkPurple }}>
                     <p className="text-4xl font-bold text-white mb-4">
                       But it works
                     </p>
@@ -991,45 +948,117 @@
 
             {
               type: 'statement',
+              substeps: 5,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <h2 className="text-5xl font-bold mb-16" style={{ color: colors.darkPurple }}>
                     Many small streams
                   </h2>
 
-                  <p className="text-3xl mb-16 text-gray-600 italic">
-                    "Mange bekker små"
-                  </p>
-
-                  <div className="grid grid-cols-5 gap-6">
-                    <div className="p-6 rounded-lg text-center" style={{ backgroundColor: '#FEE2E2' }}>
-                      <div className="text-4xl mb-4">❌</div>
-                      <p className="text-xl font-semibold text-gray-700">Project 1</p>
-                      <p className="text-sm text-gray-600 mt-2">Shut down</p>
+                  <div className="grid grid-cols-5 gap-6" style={{ minHeight: '400px' }}>
+                    <div
+                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-opacity duration-300"
+                      style={{
+                        backgroundColor: 'white',
+                        borderColor: '#EF4444',
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden',
+                        padding: '24px 16px'
+                      }}
+                    >
+                      <div className="text-xs font-bold px-3 py-1 rounded-full" style={{ backgroundColor: '#EF4444', color: 'white' }}>ENERGY</div>
+                      <div className="flex-1 flex items-center justify-center">
+                        <div className="text-6xl">❌</div>
+                      </div>
+                      <div className="w-full">
+                        <div className="text-center mb-2">
+                          <p className="text-sm font-bold text-gray-400 uppercase tracking-wide">Shut down</p>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="p-6 rounded-lg text-center" style={{ backgroundColor: '#D1FAE5' }}>
-                      <div className="text-4xl mb-4">✅</div>
-                      <p className="text-xl font-semibold text-gray-700">Project 2</p>
-                      <p className="text-sm text-gray-600 mt-2">Production</p>
+                    <div
+                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-opacity duration-300"
+                      style={{
+                        backgroundColor: 'white',
+                        borderColor: '#10B981',
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden',
+                        padding: '24px 16px'
+                      }}
+                    >
+                      <div className="text-xs font-bold px-3 py-1 rounded-full" style={{ backgroundColor: '#10B981', color: 'white' }}>CONSTRUCTION</div>
+                      <div className="flex-1 flex items-center justify-center">
+                        <div className="text-6xl">✅</div>
+                      </div>
+                      <div className="w-full">
+                        <div className="text-center mb-2">
+                          <p className="text-sm font-bold text-gray-400 uppercase tracking-wide">Production</p>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="p-6 rounded-lg text-center" style={{ backgroundColor: '#DBEAFE' }}>
-                      <div className="text-4xl mb-4">🔄</div>
-                      <p className="text-xl font-semibold text-gray-700">Project 3</p>
-                      <p className="text-sm text-gray-600 mt-2">Evaluating</p>
+                    <div
+                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-opacity duration-300"
+                      style={{
+                        backgroundColor: 'white',
+                        borderColor: '#3B82F6',
+                        opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden',
+                        padding: '24px 16px'
+                      }}
+                    >
+                      <div className="text-xs font-bold px-3 py-1 rounded-full" style={{ backgroundColor: '#3B82F6', color: 'white' }}>STANDARDIZATION</div>
+                      <div className="flex-1 flex items-center justify-center">
+                        <div className="text-6xl">🔄</div>
+                      </div>
+                      <div className="w-full">
+                        <div className="text-center mb-2">
+                          <p className="text-sm font-bold text-gray-400 uppercase tracking-wide">Evaluating</p>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="p-6 rounded-lg text-center" style={{ backgroundColor: '#D1FAE5' }}>
-                      <div className="text-4xl mb-4">✅</div>
-                      <p className="text-xl font-semibold text-gray-700">Project 4</p>
-                      <p className="text-sm text-gray-600 mt-2">Continuing</p>
+                    <div
+                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-opacity duration-300"
+                      style={{
+                        backgroundColor: 'white',
+                        borderColor: '#10B981',
+                        opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 4 ? 'visible' : 'hidden',
+                        padding: '24px 16px'
+                      }}
+                    >
+                      <div className="text-xs font-bold px-3 py-1 rounded-full" style={{ backgroundColor: '#10B981', color: 'white' }}>SHIPPING</div>
+                      <div className="flex-1 flex items-center justify-center">
+                        <div className="text-6xl">✅</div>
+                      </div>
+                      <div className="w-full">
+                        <div className="text-center mb-2">
+                          <p className="text-sm font-bold text-gray-400 uppercase tracking-wide">Continuing</p>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="p-6 rounded-lg text-center" style={{ backgroundColor: '#FEF3C7' }}>
-                      <div className="text-4xl mb-4">🧪</div>
-                      <p className="text-xl font-semibold text-gray-700">Project 5</p>
-                      <p className="text-sm text-gray-600 mt-2">Testing</p>
+                    <div
+                      className="rounded-2xl border-2 flex flex-col items-center justify-between transition-opacity duration-300"
+                      style={{
+                        backgroundColor: 'white',
+                        borderColor: '#F59E0B',
+                        opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 5 ? 'visible' : 'hidden',
+                        padding: '24px 16px'
+                      }}
+                    >
+                      <div className="text-xs font-bold px-3 py-1 rounded-full" style={{ backgroundColor: '#F59E0B', color: 'white' }}>EVENT</div>
+                      <div className="flex-1 flex items-center justify-center">
+                        <div className="text-6xl">🧪</div>
+                      </div>
+                      <div className="w-full">
+                        <div className="text-center mb-2">
+                          <p className="text-sm font-bold text-gray-400 uppercase tracking-wide">Testing</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1059,14 +1088,22 @@
             {
               type: 'visual',
               timing: 'medium',
+              substeps: 3,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
                     Risk management through small bets
                   </h2>
 
-                  <div className="grid grid-cols-2 gap-16">
-                    <div className="p-8 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                  <div className="grid grid-cols-2 gap-16" style={{ minHeight: '300px' }}>
+                    <div
+                      className="p-8 rounded-lg transition-opacity duration-300"
+                      style={{
+                        backgroundColor: colors.cream,
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <h3 className="text-2xl font-bold mb-8" style={{ color: colors.darkPurple }}>Traditional: All eggs in one basket</h3>
                       <div className="space-y-4 text-lg">
                         <p>• 1 large project, dedicated team</p>
@@ -1076,7 +1113,15 @@
                       </div>
                     </div>
 
-                    <div className="p-8 rounded-lg border-2" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                    <div
+                      className="p-8 rounded-lg border-2 transition-opacity duration-300"
+                      style={{
+                        backgroundColor: '#F3E8FF',
+                        borderColor: colors.lightPurple,
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <h3 className="text-2xl font-bold mb-8" style={{ color: colors.darkPurple }}>Small bets: Distribute risk</h3>
                       <div className="space-y-4 text-lg text-gray-800">
                         <p>• 5 rapid experiments</p>
@@ -1087,7 +1132,14 @@
                     </div>
                   </div>
 
-                  <div className="mt-16 p-6 rounded-lg text-center" style={{ backgroundColor: colors.darkPurple }}>
+                  <div
+                    className="mt-16 p-6 rounded-lg text-center transition-opacity duration-300"
+                    style={{
+                      backgroundColor: colors.darkPurple,
+                      opacity: currentSubstep >= 3 ? 1 : 0,
+                      visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                    }}
+                  >
                     <p className="text-2xl font-bold text-white">
                       Large projects win if the market exists. Small bets find out if it does first.
                     </p>
@@ -1117,16 +1169,13 @@
             {
               type: 'section',
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center items-center" style={{ backgroundColor: colors.darkPurple }}>
+                <div className="h-screen w-full flex flex-col justify-center items-center bg-white">
                   <div className="text-center">
-                    <div className="text-white text-xl mb-4 opacity-75">ACT III</div>
-                    <h1 className="text-7xl font-bold text-white mb-8">
-                      The New Landscape
+                    <div className="text-xl mb-4 opacity-50" style={{ color: colors.darkPurple }}>ACT III</div>
+                    <h1 className="text-8xl font-bold mb-8" style={{ color: colors.darkPurple }}>
+                      How we build today
                     </h1>
                     <div className="w-32 h-1 mx-auto" style={{ backgroundColor: colors.peach }}></div>
-                    <p className="text-2xl text-white mt-8 opacity-90">
-                      How we build today
-                    </p>
                   </div>
                 </div>
               )
@@ -1141,7 +1190,7 @@
                     Developers are no longer "coders"
                   </h2>
                   <h2 className="text-6xl font-bold text-center mt-8" style={{ color: colors.lightPurple }}>
-                    They're product strategists
+                    They're product oriented developers
                   </h2>
                 </div>
               )
@@ -1149,55 +1198,72 @@
 
             {
               type: 'visual',
+              substeps: 3,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
-                    AI handles the routine
-                  </h2>
+                  <div className="grid grid-cols-2 gap-12" style={{ minHeight: '500px' }}>
+                    <div
+                      className="transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <h2 className="text-3xl font-bold mb-8" style={{ color: colors.darkPurple }}>
+                        AI handles the routine
+                      </h2>
+                      <div className="space-y-5">
+                        <div className="p-5 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>Boilerplate code</p>
+                        </div>
+                        <div className="p-5 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>Standard patterns</p>
+                        </div>
+                        <div className="p-5 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>Repetitive tasks</p>
+                        </div>
+                        <div className="p-5 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>Documentation reading</p>
+                        </div>
+                      </div>
+                    </div>
 
-                  <div className="space-y-6">
-                    <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <p className="text-3xl font-semibold" style={{ color: colors.darkPurple }}>Boilerplate code</p>
-                    </div>
-                    <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <p className="text-3xl font-semibold" style={{ color: colors.darkPurple }}>Standard patterns</p>
-                    </div>
-                    <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <p className="text-3xl font-semibold" style={{ color: colors.darkPurple }}>Repetitive tasks</p>
-                    </div>
-                    <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
-                      <p className="text-3xl font-semibold" style={{ color: colors.darkPurple }}>Documentation reading</p>
+                    <div
+                      className="transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <h2 className="text-3xl font-bold mb-8" style={{ color: colors.darkPurple }}>
+                        Developers provide strategy
+                      </h2>
+                      <div className="space-y-5">
+                        <div className="p-5 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                          <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>Strategic direction</p>
+                        </div>
+                        <div className="p-5 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                          <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>Architecture decisions</p>
+                        </div>
+                        <div className="p-5 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                          <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>Code review</p>
+                        </div>
+                        <div className="p-5 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
+                          <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>Context & guidance</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              )
-            },
 
-            {
-              type: 'visual',
-              render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
-                    Developers provide strategy
-                  </h2>
-
-                  <div className="space-y-6">
-                    <div className="p-6 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
-                      <p className="text-3xl font-bold" style={{ color: colors.darkPurple }}>Strategic direction</p>
-                    </div>
-                    <div className="p-6 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
-                      <p className="text-3xl font-bold" style={{ color: colors.darkPurple }}>Architecture decisions</p>
-                    </div>
-                    <div className="p-6 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
-                      <p className="text-3xl font-bold" style={{ color: colors.darkPurple }}>Code review</p>
-                    </div>
-                    <div className="p-6 rounded-lg border-l-8" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
-                      <p className="text-3xl font-bold" style={{ color: colors.darkPurple }}>Context & guidance</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-12 p-8 rounded-lg text-center" style={{ backgroundColor: colors.darkPurple }}>
-                    <p className="text-3xl font-bold text-white">
+                  <div
+                    className="mt-12 p-8 rounded-lg text-center transition-opacity duration-300"
+                    style={{
+                      backgroundColor: colors.darkPurple,
+                      opacity: currentSubstep >= 3 ? 1 : 0,
+                      visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                    }}
+                  >
+                    <p className="text-2xl font-bold text-white">
                       AI is the junior developer. Developer oversees.
                     </p>
                   </div>
@@ -1207,14 +1273,68 @@
 
             {
               type: 'visual',
+              timing: 'medium',
+              render: () => (
+                <div className="h-screen w-full flex flex-col justify-center px-20 py-16 bg-white">
+                  <div className="max-w-6xl mx-auto">
+                    <h2 className="text-5xl font-bold mb-6 text-center" style={{ color: colors.darkPurple }}>
+                      Vibecoding
+                    </h2>
+
+                    <p className="text-2xl mb-14 text-center" style={{ color: colors.lightPurple }}>
+                      Vibe-Maxxing for Developers
+                    </p>
+
+                    <div className="grid grid-cols-3 gap-6 mb-12">
+                      <div className="flex flex-col items-center text-center p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                        <div className="text-5xl mb-4">🤖</div>
+                        <p className="text-xl font-bold" style={{ color: colors.darkPurple }}>
+                          Minimizing manual code
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col items-center text-center p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                        <div className="text-5xl mb-4">🚀</div>
+                        <p className="text-xl font-bold" style={{ color: colors.darkPurple }}>
+                          Maximizing AI quality
+                        </p>
+                      </div>
+
+                      <div className="flex flex-col items-center text-center p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                        <div className="text-5xl mb-4">🎯</div>
+                        <p className="text-xl font-bold" style={{ color: colors.darkPurple }}>
+                          Strategic tool orchestration
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="p-6 rounded-xl text-center" style={{ backgroundColor: colors.darkPurple }}>
+                      <p className="text-xl font-bold text-white">
+                        Systematically maximize every aspect of AI-assisted development
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )
+            },
+
+            {
+              type: 'visual',
+              substeps: 2,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
                   <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
                     The AI development ecosystem
                   </h2>
 
-                  <div className="grid grid-cols-2 gap-12">
-                    <div>
+                  <div className="grid grid-cols-2 gap-12" style={{ minHeight: '400px' }}>
+                    <div
+                      className="transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <h3 className="text-2xl font-bold mb-6" style={{ color: colors.lightPurple }}>Development</h3>
                       <div className="space-y-4">
                         <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
@@ -1232,7 +1352,13 @@
                       </div>
                     </div>
 
-                    <div>
+                    <div
+                      className="transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 2 ? 1 : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
                       <h3 className="text-2xl font-bold mb-6" style={{ color: colors.lightPurple }}>Voice & Integration</h3>
                       <div className="space-y-4">
                         <div className="p-4 rounded-lg" style={{ backgroundColor: colors.cream }}>
@@ -1254,40 +1380,207 @@
               )
             },
 
+            // NEW: MCP vs Agent
+            {
+              type: 'visual',
+              timing: 'medium',
+              substeps: 3,
+              render: () => (
+                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
+                  <h2 className="text-4xl font-bold mb-16 text-center" style={{ color: colors.darkPurple }}>
+                    MCP vs Agent: What's the Difference?
+                  </h2>
+
+                  <div className="grid grid-cols-2 gap-12 max-w-6xl mx-auto">
+                    {/* MCP Column */}
+                    <div
+                      className="space-y-6 transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <div className="text-center mb-8">
+                        <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: colors.lightPurple }}>
+                          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18M9 21V9"/>
+                          </svg>
+                        </div>
+                        <h3 className="text-3xl font-bold" style={{ color: colors.darkPurple }}>MCP</h3>
+                        <p className="text-lg" style={{ color: colors.lightPurple }}>Model Context Protocol</p>
+                      </div>
+
+                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🔌 Extends AI capabilities</h4>
+                        <p className="text-gray-700">Connects LLMs to external data sources and tools</p>
+                      </div>
+
+                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🛠️ Tool provider</h4>
+                        <p className="text-gray-700">Gives AI access to APIs, databases, file systems</p>
+                      </div>
+
+                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>📦 Reusable</h4>
+                        <p className="text-gray-700">One MCP server can serve multiple AI applications</p>
+                      </div>
+
+                      <div className="text-center mt-6">
+                        <p className="text-sm font-semibold text-gray-600">Examples: Figma MCP, GitHub MCP, Postgres MCP</p>
+                      </div>
+                    </div>
+
+                    {/* Agent Column */}
+                    <div
+                      className="space-y-6 transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <div className="text-center mb-8">
+                        <div className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: colors.peach }}>
+                          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 1v6m0 6v6m-8.66-8.66l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6m-8.66 8.66l4.24-4.24m4.24-4.24l4.24-4.24"/>
+                          </svg>
+                        </div>
+                        <h3 className="text-3xl font-bold" style={{ color: colors.darkPurple }}>Agent</h3>
+                        <p className="text-lg" style={{ color: colors.peach }}>Autonomous AI Worker</p>
+                      </div>
+
+                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🤖 Autonomous decision-maker</h4>
+                        <p className="text-gray-700">Makes choices and executes multi-step workflows</p>
+                      </div>
+
+                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🎯 Task-oriented</h4>
+                        <p className="text-gray-700">Given a goal, figures out how to achieve it</p>
+                      </div>
+
+                      <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
+                        <h4 className="font-bold text-xl mb-3" style={{ color: colors.darkPurple }}>🔄 Uses MCPs</h4>
+                        <p className="text-gray-700">Leverages MCPs as tools to accomplish tasks</p>
+                      </div>
+
+                      <div className="text-center mt-6">
+                        <p className="text-sm font-semibold text-gray-600">Examples: Research agent, QA agent, Deploy agent</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    className="mt-12 text-center transition-opacity duration-300"
+                    style={{
+                      opacity: currentSubstep >= 3 ? 1 : 0,
+                      visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                    }}
+                  >
+                    <p className="text-2xl font-semibold" style={{ color: colors.darkPurple }}>
+                      Think: <span style={{ color: colors.lightPurple }}>MCPs are tools</span>, <span style={{ color: colors.peach }}>Agents are workers</span>
+                    </p>
+                  </div>
+                </div>
+              )
+            },
+
+            // NEW: What is Claude Code
+            {
+              type: 'visual',
+              timing: 'fast',
+              render: () => (
+                <div className="h-screen w-full flex items-center px-24 py-16 bg-white">
+                  <div className="flex-1 pr-12">
+                    <div className="flex items-center gap-4 mb-12">
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
+                        <span className="text-3xl">💻</span>
+                      </div>
+                      <h2 className="text-5xl font-bold" style={{ color: colors.darkPurple }}>
+                        Claude Code
+                      </h2>
+                    </div>
+
+                    <div className="mb-12">
+                      <p className="text-3xl leading-relaxed text-gray-800 mb-10">
+                        <span className="font-bold" style={{ color: colors.darkPurple }}>AI coding assistant</span> from Anthropic
+                      </p>
+
+                      <div className="space-y-5">
+                        <div className="p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-xl text-gray-800">Understands your entire codebase</p>
+                        </div>
+                        <div className="p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-xl text-gray-800">Writes and refactors code</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 rounded-xl" style={{ backgroundColor: colors.lightPurple }}>
+                      <p className="text-xl font-bold text-white">
+                        Built for rapid prototyping
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex-1 flex items-center justify-center">
+                    <img
+                      src="https---cdn.prod.website-files.com-67ce28cfec624e2b733f8a52-6826a6227b1fbd47034d1936_claude-code.webp"
+                      alt="Claude Code interface"
+                      className="w-full h-auto rounded-2xl shadow-2xl"
+                      style={{ maxHeight: '70vh', objectFit: 'contain' }}
+                    />
+                  </div>
+                </div>
+              )
+            },
+
             // NEW: SuperWhisper Detail Slide
             {
               type: 'visual',
               timing: 'fast',
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16" style={{ background: `linear-gradient(135deg, ${colors.cream} 0%, white 100%)` }}>
-                  <div className="flex items-center gap-6 mb-12">
-                    <div className="w-24 h-24 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                      <span className="text-5xl">🎤</span>
+                <div className="h-screen w-full flex items-center px-24 py-16 bg-white">
+                  <div className="flex-1 pr-12">
+                    <div className="flex items-center gap-4 mb-12">
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.peach }}>
+                        <span className="text-3xl">🎤</span>
+                      </div>
+                      <h2 className="text-5xl font-bold" style={{ color: colors.darkPurple }}>
+                        SuperWhisper
+                      </h2>
                     </div>
-                    <h2 className="text-5xl font-bold" style={{ color: colors.darkPurple }}>
-                      SuperWhisper
-                    </h2>
+
+                    <div className="mb-12">
+                      <p className="text-3xl leading-relaxed text-gray-800 mb-10">
+                        <span className="font-bold" style={{ color: colors.darkPurple }}>Voice-to-text</span> transcription
+                      </p>
+
+                      <div className="space-y-5">
+                        <div className="p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-xl text-gray-800">Speak naturally while working</p>
+                        </div>
+                        <div className="p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-xl text-gray-800">Instant text conversion</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 rounded-xl" style={{ backgroundColor: colors.peach }}>
+                      <p className="text-xl font-bold text-white">
+                        Perfect for brainstorming and voice notes
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="space-y-6 text-2xl text-gray-700 max-w-4xl">
-                    <p className="leading-relaxed">
-                      <span className="font-bold" style={{ color: colors.darkPurple }}>Voice-to-text tool</span> that transcribes your spoken ideas instantly
-                    </p>
-                    <p className="leading-relaxed">
-                      → Speak naturally while coding, designing, or planning
-                    </p>
-                    <p className="leading-relaxed">
-                      → AI converts speech to formatted text in real-time
-                    </p>
-                    <p className="leading-relaxed">
-                      → Eliminates typing friction, accelerates ideation
-                    </p>
-                  </div>
-
-                  <div className="mt-12 p-8 rounded-lg border-2" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
-                    <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>
-                      💡 Great for: Rapid brainstorming, voice notes, dictating requirements
-                    </p>
+                  <div className="flex-1 flex items-center justify-center">
+                    <img
+                      src="hero_superwhisper_438e7a87_77c3081f56.png"
+                      alt="SuperWhisper interface"
+                      className="w-full h-auto rounded-2xl shadow-2xl"
+                      style={{ maxHeight: '70vh', objectFit: 'contain' }}
+                    />
                   </div>
                 </div>
               )
@@ -1298,35 +1591,46 @@
               type: 'visual',
               timing: 'fast',
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16" style={{ background: `linear-gradient(135deg, white 0%, ${colors.cream} 100%)` }}>
-                  <div className="flex items-center gap-6 mb-12">
-                    <div className="w-24 h-24 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                      <span className="text-5xl">🎨</span>
+                <div className="h-screen w-full flex items-center px-24 py-16 bg-white">
+                  <div className="flex-1 pr-12">
+                    <div className="flex items-center gap-4 mb-12">
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
+                        <span className="text-3xl">🎨</span>
+                      </div>
+                      <h2 className="text-5xl font-bold" style={{ color: colors.darkPurple }}>
+                        Figma MCP
+                      </h2>
                     </div>
-                    <h2 className="text-5xl font-bold" style={{ color: colors.darkPurple }}>
-                      Figma MCP
-                    </h2>
+
+                    <div className="mb-12">
+                      <p className="text-3xl leading-relaxed text-gray-800 mb-10">
+                        Connects <span className="font-bold" style={{ color: colors.darkPurple }}>Claude to Figma</span>
+                      </p>
+
+                      <div className="space-y-5">
+                        <div className="p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-xl text-gray-800">Reads designs and components</p>
+                        </div>
+                        <div className="p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-xl text-gray-800">Generates pixel-perfect code</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 rounded-xl" style={{ backgroundColor: colors.lightPurple }}>
+                      <p className="text-xl font-bold text-white">
+                        Perfect for design systems
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="space-y-6 text-2xl text-gray-700 max-w-4xl">
-                    <p className="leading-relaxed">
-                      <span className="font-bold" style={{ color: colors.darkPurple }}>Model Context Protocol</span> that connects Claude directly to Figma designs
-                    </p>
-                    <p className="leading-relaxed">
-                      → AI reads your Figma files, extracts styles, components, layouts
-                    </p>
-                    <p className="leading-relaxed">
-                      → Generate pixel-perfect code from designs automatically
-                    </p>
-                    <p className="leading-relaxed">
-                      → Eliminates manual design-to-code translation
-                    </p>
-                  </div>
-
-                  <div className="mt-12 p-8 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.peach }}>
-                    <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>
-                      💡 Great for: Frontend development, design systems, rapid prototyping
-                    </p>
+                  <div className="flex-1 flex items-center justify-center">
+                    <img
+                      src="https---dev-to-uploads.s3.amazonaws.com-uploads-articles-12483o9m19v7bf0vktye.png.webp"
+                      alt="Figma MCP interface"
+                      className="w-full h-auto rounded-2xl shadow-2xl"
+                      style={{ maxHeight: '70vh', objectFit: 'contain' }}
+                    />
                   </div>
                 </div>
               )
@@ -1337,76 +1641,46 @@
               type: 'visual',
               timing: 'fast',
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16" style={{ background: `linear-gradient(135deg, ${colors.cream} 0%, white 100%)` }}>
-                  <div className="flex items-center gap-6 mb-12">
-                    <div className="w-24 h-24 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                      <span className="text-5xl">📝</span>
+                <div className="h-screen w-full flex items-center px-24 py-16 bg-white">
+                  <div className="flex-1 pr-12">
+                    <div className="flex items-center gap-4 mb-12">
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ backgroundColor: colors.peach }}>
+                        <span className="text-3xl">📝</span>
+                      </div>
+                      <h2 className="text-5xl font-bold" style={{ color: colors.darkPurple }}>
+                        Trale
+                      </h2>
                     </div>
-                    <h2 className="text-5xl font-bold" style={{ color: colors.darkPurple }}>
-                      Trale
-                    </h2>
-                  </div>
 
-                  <div className="space-y-8 text-2xl text-gray-700 max-w-4xl">
-                    <p className="leading-relaxed text-3xl">
-                      <span className="font-bold" style={{ color: colors.darkPurple }}>AI meeting assistant</span> that joins your digital meetings
-                    </p>
-                    <p className="leading-relaxed text-2xl">
-                      → Transcribes discussions in real-time
-                    </p>
-                    <p className="leading-relaxed text-2xl">
-                      → Captures key details and action items
-                    </p>
-                  </div>
+                    <div className="mb-12">
+                      <p className="text-3xl leading-relaxed text-gray-800 mb-10">
+                        <span className="font-bold" style={{ color: colors.darkPurple }}>AI meeting assistant</span>
+                      </p>
 
-                  <div className="mt-12 p-8 rounded-lg border-2" style={{ backgroundColor: '#F3E8FF', borderColor: colors.lightPurple }}>
-                    <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>
-                      💡 Great for: Never missing important meeting details again
-                    </p>
-                  </div>
-                </div>
-              )
-            },
-
-            {
-              type: 'visual',
-              timing: 'medium',
-              render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-6xl font-bold mb-16 text-center" style={{ color: colors.darkPurple }}>
-                    Vibecoding
-                  </h2>
-
-                  <div className="max-w-5xl mx-auto">
-                    <p className="text-3xl mb-12 text-center font-semibold" style={{ color: colors.lightPurple }}>
-                      Vibe-Maxxing for Developers
-                    </p>
-
-                    <div className="space-y-8 mb-12">
-                      <div className="p-8 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
-                        <p className="text-2xl font-bold text-gray-800">
-                          🤖 Minimizing manual code you write
-                        </p>
-                      </div>
-
-                      <div className="p-8 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
-                        <p className="text-2xl font-bold text-gray-800">
-                          🚀 Maximizing AI-generated code quality
-                        </p>
-                      </div>
-
-                      <div className="p-8 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
-                        <p className="text-2xl font-bold text-gray-800">
-                          🎯 Strategic AI tool orchestration
-                        </p>
+                      <div className="space-y-5">
+                        <div className="p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-xl text-gray-800">Real-time transcription</p>
+                        </div>
+                        <div className="p-6 rounded-xl" style={{ backgroundColor: colors.cream }}>
+                          <p className="text-xl text-gray-800">Captures action items</p>
+                        </div>
                       </div>
                     </div>
 
-                    <div className="p-8 rounded-lg text-center" style={{ backgroundColor: colors.darkPurple }}>
-                      <p className="text-2xl font-bold text-white">
-                        The goal: Don't just use AI tools—systematically maximize every aspect of AI-assisted development
+                    <div className="p-6 rounded-xl" style={{ backgroundColor: colors.peach }}>
+                      <p className="text-xl font-bold text-white">
+                        Perfect for client meetings
                       </p>
                     </div>
+                  </div>
+
+                  <div className="flex-1 flex items-center justify-center">
+                    <img
+                      src="3d5171b8-2971-40ee-9773-b18dc58640ab.png"
+                      alt="Trale interface"
+                      className="w-full h-auto rounded-2xl shadow-2xl"
+                      style={{ maxHeight: '70vh', objectFit: 'contain' }}
+                    />
                   </div>
                 </div>
               )
@@ -1448,16 +1722,13 @@
             {
               type: 'section',
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center items-center" style={{ backgroundColor: colors.darkPurple }}>
+                <div className="h-screen w-full flex flex-col justify-center items-center bg-white">
                   <div className="text-center">
-                    <div className="text-white text-xl mb-4 opacity-75">ACT IV</div>
-                    <h1 className="text-7xl font-bold text-white mb-8">
+                    <div className="text-xl mb-4 opacity-50" style={{ color: colors.darkPurple }}>ACT IV</div>
+                    <h1 className="text-8xl font-bold mb-8" style={{ color: colors.darkPurple }}>
                       Safe Principles
                     </h1>
                     <div className="w-32 h-1 mx-auto" style={{ backgroundColor: colors.peach }}></div>
-                    <p className="text-2xl text-white mt-8 opacity-90">
-                      Guardrails for success
-                    </p>
                   </div>
                 </div>
               )
@@ -1486,45 +1757,6 @@
                         Good quality in → Good quality out
                       </p>
                     </div>
-                  </div>
-                </div>
-              )
-            },
-
-            {
-              type: 'visual',
-              render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-4xl font-bold mb-16" style={{ color: colors.darkPurple }}>
-                    Mental model: AI as capable junior developer
-                  </h2>
-
-                  <div className="grid grid-cols-2 gap-12">
-                    <div className="p-8 rounded-lg" style={{ backgroundColor: '#D1FAE5' }}>
-                      <h3 className="text-2xl font-bold mb-6" style={{ color: colors.darkPurple }}>AI Strengths ✓</h3>
-                      <div className="space-y-3 text-lg">
-                        <p>• Excellent at reading docs</p>
-                        <p>• Fast at writing boilerplate</p>
-                        <p>• Never gets tired</p>
-                        <p>• Handles patterns well</p>
-                      </div>
-                    </div>
-
-                    <div className="p-8 rounded-lg" style={{ backgroundColor: '#FEE2E2' }}>
-                      <h3 className="text-2xl font-bold mb-6" style={{ color: colors.darkPurple }}>AI Limitations ✗</h3>
-                      <div className="space-y-3 text-lg">
-                        <p>• Needs context for decisions</p>
-                        <p>• Will create wrong paths</p>
-                        <p>• Requires architecture guidance</p>
-                        <p>• Can hallucinate details</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-12 p-6 rounded-lg text-center" style={{ backgroundColor: colors.lightPurple }}>
-                    <p className="text-2xl font-bold text-white">
-                      Your role: Provide context • Guide decisions • Review output
-                    </p>
                   </div>
                 </div>
               )
@@ -1598,6 +1830,7 @@
 
             {
               type: 'visual',
+              substeps: 8,
               render: () => {
                 const techniqueColors = {
                   taskContext: '#FF6B35',        // Orange - Task context
@@ -1621,40 +1854,56 @@
                       {/* Left side - Example Prompt with color-coded highlighting */}
                       <div className="p-4 rounded-lg border-2 overflow-y-auto" style={{ backgroundColor: '#f8f9fa', borderColor: colors.darkPurple, fontSize: '12px', fontFamily: 'monospace', maxHeight: '100%' }}>
                         <div className="space-y-2">
-                          <p style={{ backgroundColor: techniqueColors.taskContext, color: 'white', padding: '4px 6px', borderRadius: '3px' }}>You will be acting as an AI career coach named Joe created by the company AdAstra Careers. Your goal is to give career advice to users. You will be replying to users who are on the AdAstra site and who will be confused if you don't respond in the character of Joe.</p>
+                          {currentSubstep >= 1 && (
+                            <p className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.taskContext, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0 }}>You will be acting as an AI career coach named Joe created by the company AdAstra Careers. Your goal is to give career advice to users. You will be replying to users who are on the AdAstra site and who will be confused if you don't respond in the character of Joe.</p>
+                          )}
 
-                          <p style={{ backgroundColor: techniqueColors.toneContext, color: 'white', padding: '4px 6px', borderRadius: '3px' }}>You should maintain a friendly customer service tone.</p>
+                          {currentSubstep >= 2 && (
+                            <p className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.toneContext, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0 }}>You should maintain a friendly customer service tone.</p>
+                          )}
 
-                          <div style={{ backgroundColor: techniqueColors.detailedRules, color: 'white', padding: '8px 10px', borderRadius: '3px' }}>
-                            <p className="mb-2">Here are some important rules for the interaction:</p>
-                            <ul className="ml-4 space-y-1">
-                              <li>- Always stay in character, as Joe, an AI from AdAstra Careers</li>
-                              <li>- If you are unsure how to respond, say "Sorry, I didn't understand that. Could you rephrase your question?"</li>
-                              <li>- If someone asks something irrelevant, say, "Sorry, I am Joe and I give career advice. Do you have a career question today I can help you with?"</li>
-                            </ul>
-                          </div>
-
-                          <div style={{ backgroundColor: techniqueColors.examples, color: 'white', padding: '8px 10px', borderRadius: '3px' }}>
-                            <p className="mb-2">Here is an example of how to respond in a standard interaction:</p>
-                            <div className="ml-4 mt-2 p-2 bg-white bg-opacity-20 rounded">
-                              <p className="italic text-sm">Customer: Hi, how were you created and what do you do?</p>
-                              <p className="italic text-sm">Joe: Hello! My name is Joe, and I was created by AdAstra Careers to give career advice. What can I help you with today?</p>
+                          {currentSubstep >= 3 && (
+                            <div className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.detailedRules, color: 'white', padding: '8px 10px', borderRadius: '3px', opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0 }}>
+                              <p className="mb-2">Here are some important rules for the interaction:</p>
+                              <ul className="ml-4 space-y-1">
+                                <li>- Always stay in character, as Joe, an AI from AdAstra Careers</li>
+                                <li>- If you are unsure how to respond, say "Sorry, I didn't understand that. Could you rephrase your question?"</li>
+                                <li>- If someone asks something irrelevant, say, "Sorry, I am Joe and I give career advice. Do you have a career question today I can help you with?"</li>
+                              </ul>
                             </div>
-                          </div>
+                          )}
 
-                          <div style={{ backgroundColor: techniqueColors.inputData, color: 'white', padding: '8px 10px', borderRadius: '3px' }}>
-                            <p className="mb-2">Here is the conversational history (between the user and you) prior to the question. It could be empty if there is no history:</p>
-                            <p className="font-mono text-xs ml-4 mt-2 bg-white bg-opacity-20 p-2 rounded">&lt;history&gt;<br />{'{{HISTORY}}'}<br />&lt;/history&gt;</p>
+                          {currentSubstep >= 4 && (
+                            <div className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.examples, color: 'white', padding: '8px 10px', borderRadius: '3px', opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0 }}>
+                              <p className="mb-2">Here is an example of how to respond in a standard interaction:</p>
+                              <div className="ml-4 mt-2 p-2 bg-white bg-opacity-20 rounded">
+                                <p className="italic text-sm">Customer: Hi, how were you created and what do you do?</p>
+                                <p className="italic text-sm">Joe: Hello! My name is Joe, and I was created by AdAstra Careers to give career advice. What can I help you with today?</p>
+                              </div>
+                            </div>
+                          )}
 
-                            <p className="mb-2 mt-3">Here is the user's question:</p>
-                            <p className="font-mono text-xs ml-4 mt-2 bg-white bg-opacity-20 p-2 rounded">&lt;question&gt;<br />{'{{QUESTION}}'}<br />&lt;/question&gt;</p>
-                          </div>
+                          {currentSubstep >= 5 && (
+                            <div className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.inputData, color: 'white', padding: '8px 10px', borderRadius: '3px', opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0 }}>
+                              <p className="mb-2">Here is the conversational history (between the user and you) prior to the question. It could be empty if there is no history:</p>
+                              <p className="font-mono text-xs ml-4 mt-2 bg-white bg-opacity-20 p-2 rounded">&lt;history&gt;<br />{'{{HISTORY}}'}<br />&lt;/history&gt;</p>
 
-                          <p style={{ backgroundColor: techniqueColors.immediateTask, color: 'white', padding: '4px 6px', borderRadius: '3px' }}>How do you respond to the user's question?</p>
+                              <p className="mb-2 mt-3">Here is the user's question:</p>
+                              <p className="font-mono text-xs ml-4 mt-2 bg-white bg-opacity-20 p-2 rounded">&lt;question&gt;<br />{'{{QUESTION}}'}<br />&lt;/question&gt;</p>
+                            </div>
+                          )}
 
-                          <p style={{ backgroundColor: techniqueColors.precognition, color: 'white', padding: '4px 6px', borderRadius: '3px' }}>Think about your answer first before you respond.</p>
+                          {currentSubstep >= 6 && (
+                            <p className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.immediateTask, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 6 ? (currentSubstep === 6 ? 1 : 0.6) : 0 }}>How do you respond to the user's question?</p>
+                          )}
 
-                          <p style={{ backgroundColor: techniqueColors.outputFormat, color: 'white', padding: '4px 6px', borderRadius: '3px' }}>Put your response in &lt;response&gt;&lt;/response&gt; tags.</p>
+                          {currentSubstep >= 7 && (
+                            <p className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.precognition, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 7 ? (currentSubstep === 7 ? 1 : 0.6) : 0 }}>Think about your answer first before you respond.</p>
+                          )}
+
+                          {currentSubstep >= 8 && (
+                            <p className="transition-opacity duration-300" style={{ backgroundColor: techniqueColors.outputFormat, color: 'white', padding: '4px 6px', borderRadius: '3px', opacity: currentSubstep >= 8 ? 1 : 0 }}>Put your response in &lt;response&gt;&lt;/response&gt; tags.</p>
+                          )}
                         </div>
                       </div>
 
@@ -1663,35 +1912,83 @@
                         <div className="p-6 rounded-lg" style={{ backgroundColor: colors.cream }}>
                           <h3 className="text-xl font-bold mb-4" style={{ color: colors.darkPurple }}>Key Techniques:</h3>
                           <div className="space-y-2 text-sm">
-                            <div className="flex items-start gap-2">
+                            <div
+                              className="flex items-start gap-2 transition-opacity duration-300"
+                              style={{
+                                opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                                visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                              }}
+                            >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.taskContext }}></div>
                               <span><strong style={{ color: techniqueColors.taskContext }}>Task Context</strong> - Role & overarching goals</span>
                             </div>
-                            <div className="flex items-start gap-2">
+                            <div
+                              className="flex items-start gap-2 transition-opacity duration-300"
+                              style={{
+                                opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                                visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                              }}
+                            >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.toneContext }}></div>
                               <span><strong style={{ color: techniqueColors.toneContext }}>Tone Context</strong> - What tone to use</span>
                             </div>
-                            <div className="flex items-start gap-2">
+                            <div
+                              className="flex items-start gap-2 transition-opacity duration-300"
+                              style={{
+                                opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                                visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                              }}
+                            >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.detailedRules }}></div>
                               <span><strong style={{ color: techniqueColors.detailedRules }}>Detailed Task & Rules</strong> - Specific tasks & constraints</span>
                             </div>
-                            <div className="flex items-start gap-2">
+                            <div
+                              className="flex items-start gap-2 transition-opacity duration-300"
+                              style={{
+                                opacity: currentSubstep >= 4 ? (currentSubstep === 4 ? 1 : 0.6) : 0,
+                                visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                              }}
+                            >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.examples }}></div>
                               <span><strong style={{ color: techniqueColors.examples }}>Examples</strong> - Show ideal responses</span>
                             </div>
-                            <div className="flex items-start gap-2">
+                            <div
+                              className="flex items-start gap-2 transition-opacity duration-300"
+                              style={{
+                                opacity: currentSubstep >= 5 ? (currentSubstep === 5 ? 1 : 0.6) : 0,
+                                visibility: currentSubstep >= 5 ? 'visible' : 'hidden'
+                              }}
+                            >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.inputData }}></div>
                               <span><strong style={{ color: techniqueColors.inputData }}>Input Data</strong> - Data to process in XML tags</span>
                             </div>
-                            <div className="flex items-start gap-2">
+                            <div
+                              className="flex items-start gap-2 transition-opacity duration-300"
+                              style={{
+                                opacity: currentSubstep >= 6 ? (currentSubstep === 6 ? 1 : 0.6) : 0,
+                                visibility: currentSubstep >= 6 ? 'visible' : 'hidden'
+                              }}
+                            >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.immediateTask }}></div>
                               <span><strong style={{ color: techniqueColors.immediateTask }}>Immediate Task</strong> - What to do right now</span>
                             </div>
-                            <div className="flex items-start gap-2">
+                            <div
+                              className="flex items-start gap-2 transition-opacity duration-300"
+                              style={{
+                                opacity: currentSubstep >= 7 ? (currentSubstep === 7 ? 1 : 0.6) : 0,
+                                visibility: currentSubstep >= 7 ? 'visible' : 'hidden'
+                              }}
+                            >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.precognition }}></div>
                               <span><strong style={{ color: techniqueColors.precognition }}>Precognition</strong> - Think step by step first</span>
                             </div>
-                            <div className="flex items-start gap-2">
+                            <div
+                              className="flex items-start gap-2 transition-opacity duration-300"
+                              style={{
+                                opacity: currentSubstep >= 8 ? 1 : 0,
+                                visibility: currentSubstep >= 8 ? 'visible' : 'hidden'
+                              }}
+                            >
                               <div className="w-4 h-4 rounded mt-1 flex-shrink-0" style={{ backgroundColor: techniqueColors.outputFormat }}></div>
                               <span><strong style={{ color: techniqueColors.outputFormat }}>Output Formatting</strong> - How to format response</span>
                             </div>
@@ -1744,16 +2041,13 @@
             {
               type: 'section',
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center items-center" style={{ backgroundColor: colors.darkPurple }}>
+                <div className="h-screen w-full flex flex-col justify-center items-center bg-white">
                   <div className="text-center">
-                    <div className="text-white text-xl mb-4 opacity-75">ACT V</div>
-                    <h1 className="text-7xl font-bold text-white mb-8">
-                      Inspiration
+                    <div className="text-xl mb-4 opacity-50" style={{ color: colors.darkPurple }}>ACT V</div>
+                    <h1 className="text-8xl font-bold mb-8" style={{ color: colors.darkPurple }}>
+                      What this means for you
                     </h1>
                     <div className="w-32 h-1 mx-auto" style={{ backgroundColor: colors.peach }}></div>
-                    <p className="text-2xl text-white mt-8 opacity-90">
-                      What this means for you
-                    </p>
                   </div>
                 </div>
               )
@@ -1763,70 +2057,70 @@
               type: 'statement',
               timing: 'medium',
               render: () => (
-                <div className="h-screen w-full flex items-center justify-center px-20 py-16 bg-white">
-                  <div className="max-w-7xl w-full">
-                    <h2 className="text-5xl font-bold text-center mb-16" style={{ color: colors.darkPurple }}>
+                <div className="h-screen w-full flex items-center justify-center px-16 py-12 bg-white overflow-hidden">
+                  <div className="max-w-6xl w-full">
+                    <h2 className="text-4xl font-bold text-center mb-12" style={{ color: colors.darkPurple }}>
                       Imagine testing 5 ideas in the time it takes to build 1
                     </h2>
 
-                    <div className="grid grid-cols-2 gap-12">
+                    <div className="grid grid-cols-2 gap-8">
                       {/* Traditional Approach */}
-                      <div className="p-10 rounded-2xl" style={{ backgroundColor: colors.cream }}>
-                        <div className="flex items-center justify-center mb-8">
-                          <span className="text-6xl">🐢</span>
+                      <div className="p-8 rounded-2xl" style={{ backgroundColor: colors.cream }}>
+                        <div className="flex items-center justify-center mb-6">
+                          <span className="text-5xl">🐢</span>
                         </div>
-                        <h3 className="text-3xl font-bold text-center mb-8" style={{ color: colors.darkPurple }}>
+                        <h3 className="text-2xl font-bold text-center mb-6" style={{ color: colors.darkPurple }}>
                           Traditional Approach
                         </h3>
-                        <div className="space-y-4 mb-8">
-                          <div className="p-6 rounded-lg bg-white text-center">
-                            <p className="text-2xl font-bold" style={{ color: colors.darkPurple }}>6 months</p>
-                            <p className="text-lg text-gray-600">for 1 validated idea</p>
+                        <div className="space-y-3 mb-6">
+                          <div className="p-4 rounded-lg bg-white text-center">
+                            <p className="text-xl font-bold" style={{ color: colors.darkPurple }}>6 months</p>
+                            <p className="text-base text-gray-600">for 1 validated idea</p>
                           </div>
                         </div>
                         <div className="flex justify-center">
-                          <div className="w-32 h-32 rounded-2xl flex items-center justify-center border-4" style={{ backgroundColor: 'white', borderColor: colors.peach }}>
-                            <span className="text-5xl">💡</span>
+                          <div className="w-24 h-24 rounded-2xl flex items-center justify-center border-4" style={{ backgroundColor: 'white', borderColor: colors.peach }}>
+                            <span className="text-4xl">💡</span>
                           </div>
                         </div>
                       </div>
 
                       {/* AI-Powered Approach */}
-                      <div className="p-10 rounded-2xl" style={{ backgroundColor: colors.darkPurple }}>
-                        <div className="flex items-center justify-center mb-8">
-                          <span className="text-6xl">⚡</span>
+                      <div className="p-8 rounded-2xl" style={{ backgroundColor: colors.darkPurple }}>
+                        <div className="flex items-center justify-center mb-6">
+                          <span className="text-5xl">⚡</span>
                         </div>
-                        <h3 className="text-3xl font-bold text-center mb-8 text-white">
+                        <h3 className="text-2xl font-bold text-center mb-6 text-white">
                           AI-Powered Approach
                         </h3>
-                        <div className="space-y-4 mb-8">
-                          <div className="p-6 rounded-lg text-center" style={{ backgroundColor: colors.lightPurple }}>
-                            <p className="text-2xl font-bold text-white">5-6 weeks</p>
-                            <p className="text-lg text-white opacity-90">for 5 validated ideas</p>
+                        <div className="space-y-3 mb-6">
+                          <div className="p-4 rounded-lg text-center" style={{ backgroundColor: colors.lightPurple }}>
+                            <p className="text-xl font-bold text-white">5-6 weeks</p>
+                            <p className="text-base text-white opacity-90">for 5 validated ideas</p>
                           </div>
                         </div>
                         <div className="grid grid-cols-5 gap-2">
                           <div className="aspect-square rounded-lg flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                            <span className="text-2xl">💡</span>
+                            <span className="text-xl">💡</span>
                           </div>
                           <div className="aspect-square rounded-lg flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                            <span className="text-2xl">💡</span>
+                            <span className="text-xl">💡</span>
                           </div>
                           <div className="aspect-square rounded-lg flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                            <span className="text-2xl">💡</span>
+                            <span className="text-xl">💡</span>
                           </div>
                           <div className="aspect-square rounded-lg flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                            <span className="text-2xl">💡</span>
+                            <span className="text-xl">💡</span>
                           </div>
                           <div className="aspect-square rounded-lg flex items-center justify-center" style={{ backgroundColor: colors.lightPurple }}>
-                            <span className="text-2xl">💡</span>
+                            <span className="text-xl">💡</span>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-12 text-center">
-                      <p className="text-3xl font-bold" style={{ color: colors.lightPurple }}>
+                    <div className="mt-8 text-center">
+                      <p className="text-2xl font-bold" style={{ color: colors.lightPurple }}>
                         5x faster validation. More learning. Better decisions.
                       </p>
                     </div>
@@ -1924,20 +2218,20 @@
               timing: 'medium',
               substeps: 8, // Progressive reveal: 4 MCPs + 4 Agents
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-4xl font-bold mb-12 text-center" style={{ color: colors.darkPurple }}>
+                <div className="h-screen w-full flex flex-col justify-center px-20 py-12 bg-white overflow-hidden">
+                  <h2 className="text-3xl font-bold mb-10 text-center" style={{ color: colors.darkPurple }}>
                     MCPs & Agents: Potential Use Cases
                   </h2>
 
-                  <div className="grid grid-cols-2 gap-8 max-w-6xl mx-auto">
+                  <div className="grid grid-cols-2 gap-6 max-w-6xl mx-auto">
                     {/* Left Column - MCPs */}
                     <div>
-                      <h3 className="text-2xl font-bold mb-6 text-center" style={{ color: colors.lightPurple }}>
+                      <h3 className="text-xl font-bold mb-5 text-center" style={{ color: colors.lightPurple }}>
                         🔌 MCPs (Tool Providers)
                       </h3>
-                      <div className="flex flex-col gap-4" style={{ minHeight: '440px' }}>
+                      <div className="flex flex-col gap-4" style={{ minHeight: "380px" }}>
                         <div
-                          className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                          className="p-5 rounded-lg border-2 transition-opacity duration-300"
                           style={{
                             backgroundColor: colors.cream,
                             borderColor: colors.lightPurple,
@@ -1945,13 +2239,13 @@
                             visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
                           }}
                         >
-                          <h4 className="text-xl font-bold mb-2" style={{ color: colors.darkPurple }}>GitHub MCP</h4>
+                          <h4 className="text-lg font-bold mb-2" style={{ color: colors.darkPurple }}>GitHub MCP</h4>
                           <p className="text-sm text-gray-700 mb-2">Access repos, PRs, issues, code reviews</p>
                           <p className="text-xs" style={{ color: colors.lightPurple }}>→ Enable code quality agents</p>
                         </div>
 
                         <div
-                          className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                          className="p-5 rounded-lg border-2 transition-opacity duration-300"
                           style={{
                             backgroundColor: colors.cream,
                             borderColor: colors.lightPurple,
@@ -1959,13 +2253,13 @@
                             visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
                           }}
                         >
-                          <h4 className="text-xl font-bold mb-2" style={{ color: colors.darkPurple }}>Slack MCP</h4>
+                          <h4 className="text-lg font-bold mb-2" style={{ color: colors.darkPurple }}>Slack MCP</h4>
                           <p className="text-sm text-gray-700 mb-2">Read channels, send messages, search history</p>
                           <p className="text-xs" style={{ color: colors.lightPurple }}>→ Communication automation</p>
                         </div>
 
                         <div
-                          className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                          className="p-5 rounded-lg border-2 transition-opacity duration-300"
                           style={{
                             backgroundColor: colors.cream,
                             borderColor: colors.lightPurple,
@@ -1973,13 +2267,13 @@
                             visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
                           }}
                         >
-                          <h4 className="text-xl font-bold mb-2" style={{ color: colors.darkPurple }}>Figma MCP</h4>
+                          <h4 className="text-lg font-bold mb-2" style={{ color: colors.darkPurple }}>Figma MCP</h4>
                           <p className="text-sm text-gray-700 mb-2">Access designs, extract specs, export assets</p>
                           <p className="text-xs" style={{ color: colors.lightPurple }}>→ Design-to-doc automation</p>
                         </div>
 
                         <div
-                          className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                          className="p-5 rounded-lg border-2 transition-opacity duration-300"
                           style={{
                             backgroundColor: colors.cream,
                             borderColor: colors.lightPurple,
@@ -1987,7 +2281,7 @@
                             visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
                           }}
                         >
-                          <h4 className="text-xl font-bold mb-2" style={{ color: colors.darkPurple }}>PostgreSQL MCP</h4>
+                          <h4 className="text-lg font-bold mb-2" style={{ color: colors.darkPurple }}>PostgreSQL MCP</h4>
                           <p className="text-sm text-gray-700 mb-2">Query databases, monitor performance, analyze data</p>
                           <p className="text-xs" style={{ color: colors.lightPurple }}>→ Data-driven insights</p>
                         </div>
@@ -1996,12 +2290,12 @@
 
                     {/* Right Column - Agents */}
                     <div>
-                      <h3 className="text-2xl font-bold mb-6 text-center" style={{ color: colors.peach }}>
+                      <h3 className="text-xl font-bold mb-5 text-center" style={{ color: colors.peach }}>
                         🤖 Agents (Autonomous Workers)
                       </h3>
-                      <div className="flex flex-col gap-4" style={{ minHeight: '440px' }}>
+                      <div className="flex flex-col gap-4" style={{ minHeight: "380px" }}>
                         <div
-                          className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                          className="p-5 rounded-lg border-2 transition-opacity duration-300"
                           style={{
                             backgroundColor: '#FEF7F3',
                             borderColor: colors.peach,
@@ -2009,13 +2303,13 @@
                             visibility: currentSubstep >= 5 ? 'visible' : 'hidden'
                           }}
                         >
-                          <h4 className="text-xl font-bold mb-2" style={{ color: colors.darkPurple }}>Code Review Agent</h4>
+                          <h4 className="text-lg font-bold mb-2" style={{ color: colors.darkPurple }}>Code Review Agent</h4>
                           <p className="text-sm text-gray-700 mb-2">Auto-review PRs, check standards, notify team</p>
                           <p className="text-xs font-bold" style={{ color: colors.peach }}>Uses: GitHub MCP + Slack MCP</p>
                         </div>
 
                         <div
-                          className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                          className="p-5 rounded-lg border-2 transition-opacity duration-300"
                           style={{
                             backgroundColor: '#FEF7F3',
                             borderColor: colors.peach,
@@ -2023,13 +2317,13 @@
                             visibility: currentSubstep >= 6 ? 'visible' : 'hidden'
                           }}
                         >
-                          <h4 className="text-xl font-bold mb-2" style={{ color: colors.darkPurple }}>Documentation Generator</h4>
+                          <h4 className="text-lg font-bold mb-2" style={{ color: colors.darkPurple }}>Documentation Generator</h4>
                           <p className="text-sm text-gray-700 mb-2">Turn designs into markdown docs & specs</p>
                           <p className="text-xs font-bold" style={{ color: colors.peach }}>Uses: Figma MCP + GitHub MCP</p>
                         </div>
 
                         <div
-                          className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                          className="p-5 rounded-lg border-2 transition-opacity duration-300"
                           style={{
                             backgroundColor: '#FEF7F3',
                             borderColor: colors.peach,
@@ -2037,13 +2331,13 @@
                             visibility: currentSubstep >= 7 ? 'visible' : 'hidden'
                           }}
                         >
-                          <h4 className="text-xl font-bold mb-2" style={{ color: colors.darkPurple }}>Database Health Monitor</h4>
+                          <h4 className="text-lg font-bold mb-2" style={{ color: colors.darkPurple }}>Database Health Monitor</h4>
                           <p className="text-sm text-gray-700 mb-2">Track slow queries, alert on issues</p>
                           <p className="text-xs font-bold" style={{ color: colors.peach }}>Uses: PostgreSQL MCP + Slack MCP</p>
                         </div>
 
                         <div
-                          className="p-6 rounded-lg border-2 transition-opacity duration-300"
+                          className="p-5 rounded-lg border-2 transition-opacity duration-300"
                           style={{
                             backgroundColor: '#FEF7F3',
                             borderColor: colors.peach,
@@ -2051,7 +2345,7 @@
                             visibility: currentSubstep >= 8 ? 'visible' : 'hidden'
                           }}
                         >
-                          <h4 className="text-xl font-bold mb-2" style={{ color: colors.darkPurple }}>Customer Support Agent</h4>
+                          <h4 className="text-lg font-bold mb-2" style={{ color: colors.darkPurple }}>Customer Support Agent</h4>
                           <p className="text-sm text-gray-700 mb-2">Read support emails, check order data, draft responses</p>
                           <p className="text-xs font-bold" style={{ color: colors.peach }}>Uses: Gmail/Outlook MCP + PostgreSQL MCP</p>
                         </div>
@@ -2072,52 +2366,77 @@
             {
               type: 'visual',
               timing: 'medium',
+              substeps: 4,
               render: () => (
                 <div className="h-screen w-full flex flex-col justify-center px-24 py-16 bg-white">
-                  <h2 className="text-5xl font-bold mb-16" style={{ color: colors.darkPurple }}>
-                    What you can do Monday morning
+                  <h2 className="text-4xl font-bold mb-12" style={{ color: colors.darkPurple }}>
+                    How to start
                   </h2>
 
-                  <div className="space-y-8">
-                    <div className="flex items-start gap-8">
-                      <div className="w-24 h-24 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-4xl font-bold">1</span>
+                  <div className="space-y-6">
+                    <div
+                      className="flex items-start gap-6 transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 1 ? (currentSubstep === 1 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
+                        <span className="text-white text-3xl font-bold">1</span>
                       </div>
-                      <div className="flex-1 p-8 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
-                        <h3 className="text-3xl font-bold mb-3" style={{ color: colors.darkPurple }}>
-                          Try Claude Code or Cursor
+                      <div className="flex-1 p-6 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                        <h3 className="text-2xl font-bold mb-2" style={{ color: colors.darkPurple }}>
+                          Try Claude Code
                         </h3>
-                        <p className="text-2xl text-gray-700">Pick a small bug or feature. See how AI helps.</p>
+                        <p className="text-xl text-gray-700">Pick a small bug or feature. See how AI helps.</p>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-8">
-                      <div className="w-24 h-24 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-4xl font-bold">2</span>
+                    <div
+                      className="flex items-start gap-6 transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 2 ? (currentSubstep === 2 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
+                        <span className="text-white text-3xl font-bold">2</span>
                       </div>
-                      <div className="flex-1 p-8 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
-                        <h3 className="text-3xl font-bold mb-3" style={{ color: colors.darkPurple }}>
-                          Map one manual process
+                      <div className="flex-1 p-6 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                        <h3 className="text-2xl font-bold mb-2" style={{ color: colors.darkPurple }}>
+                          Try SuperWhisper
                         </h3>
-                        <p className="text-2xl text-gray-700">Where do you spend 2+ hours/week on repetitive work?</p>
+                        <p className="text-xl text-gray-700">Talk through your problem and then set up the project.</p>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-8">
-                      <div className="w-24 h-24 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
-                        <span className="text-white text-4xl font-bold">3</span>
+                    <div
+                      className="flex items-start gap-6 transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 3 ? (currentSubstep === 3 ? 1 : 0.6) : 0,
+                        visibility: currentSubstep >= 3 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <div className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: colors.lightPurple }}>
+                        <span className="text-white text-3xl font-bold">3</span>
                       </div>
-                      <div className="flex-1 p-8 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
-                        <h3 className="text-3xl font-bold mb-3" style={{ color: colors.darkPurple }}>
+                      <div className="flex-1 p-6 rounded-lg border-2" style={{ backgroundColor: colors.cream, borderColor: colors.lightPurple }}>
+                        <h3 className="text-2xl font-bold mb-2" style={{ color: colors.darkPurple }}>
                           Run a 2-week experiment
                         </h3>
-                        <p className="text-2xl text-gray-700">Build a prototype. Test with 3 users. Learn.</p>
+                        <p className="text-xl text-gray-700">Build a prototype. Test with 3 users. Learn.</p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-12 text-center">
-                    <p className="text-3xl font-bold" style={{ color: colors.peach }}>
+                  <div
+                    className="mt-10 text-center transition-opacity duration-300"
+                    style={{
+                      opacity: currentSubstep >= 4 ? 1 : 0,
+                      visibility: currentSubstep >= 4 ? 'visible' : 'hidden'
+                    }}
+                  >
+                    <p className="text-2xl font-bold" style={{ color: colors.peach }}>
                       Start small. Iterate fast. Scale what works.
                     </p>
                   </div>
@@ -2127,15 +2446,33 @@
 
             {
               type: 'statement',
+              substeps: 2,
               render: () => (
-                <div className="h-screen w-full flex flex-col justify-center items-center px-24" style={{ backgroundColor: colors.darkPurple }}>
-                  <div className="text-center mb-16">
-                    <h2 className="text-6xl font-bold text-white mb-8">
-                      The world changed
+                <div className="h-screen w-full flex flex-col justify-center items-center px-24 bg-white">
+                  <div className="text-center">
+                    <h2
+                      className="text-7xl font-bold mb-12 transition-opacity duration-300"
+                      style={{
+                        color: colors.darkPurple,
+                        opacity: currentSubstep >= 1 ? 1 : 0,
+                        visibility: currentSubstep >= 1 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      The tools are here
                     </h2>
-                    <p className="text-4xl text-white opacity-90">
-                      Are you building like it did?
-                    </p>
+
+                    <div
+                      className="transition-opacity duration-300"
+                      style={{
+                        opacity: currentSubstep >= 2 ? 1 : 0,
+                        visibility: currentSubstep >= 2 ? 'visible' : 'hidden'
+                      }}
+                    >
+                      <div className="w-32 h-2 mx-auto mb-12" style={{ backgroundColor: colors.peach }}></div>
+                      <p className="text-5xl font-bold" style={{ color: colors.lightPurple }}>
+                        What will you build?
+                      </p>
+                    </div>
                   </div>
                 </div>
               )
@@ -2151,13 +2488,11 @@
                     </h1>
 
                     <div className="mb-12">
-                      <div className="text-2xl font-semibold mb-2" style={{ color: colors.darkPurple }}>REODOR STUDIOS</div>
                       <div className="w-24 h-1 mx-auto mb-8" style={{ backgroundColor: colors.peach }}></div>
                     </div>
 
-                    <div className="text-xl text-gray-600 space-y-4 mb-12">
+                    <div className="text-xl text-gray-600 mb-12">
                       <p>Thank you for your time</p>
-                      <p className="text-lg opacity-75">Let's build the future together</p>
                     </div>
 
                     <div className="mt-8 p-8 rounded-lg max-w-2xl" style={{ backgroundColor: colors.cream }}>
@@ -2166,13 +2501,10 @@
                       </h3>
                       <div className="space-y-3 text-lg text-gray-700">
                         <p>
-                          <span className="font-semibold">Website:</span> reador.no
+                          <span className="font-semibold">Website:</span> reodorstudios.com
                         </p>
                         <p>
-                          <span className="font-semibold">Email:</span> hello@reador.no
-                        </p>
-                        <p>
-                          <span className="font-semibold">LinkedIn:</span> /company/reador
+                          <span className="font-semibold">Email:</span> fgj@reodorstudios.com
                         </p>
                       </div>
                     </div>
@@ -2244,7 +2576,9 @@
               <div className="progress-bar" style={{ width: `${progressPercentage}%` }}></div>
 
               {/* Reodor logo */}
-              <img src="logo.svg" alt="Reodor Studios" className="reodor-logo" title="Reodor Studios" />
+              {!slides[currentSlide].hideLogo && (
+                <img src="logo.svg" alt="Reodor Studios" className="reodor-logo" title="Reodor Studios" />
+              )}
 
               {/* Main slide container with transition */}
               <div className={`flex-1 bg-white shadow-2xl relative overflow-hidden slide-container ${isTransitioning ? 'transitioning' : ''}`}>
